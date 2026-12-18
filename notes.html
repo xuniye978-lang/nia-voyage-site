@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dfeffd">
+  <meta name="description" content="Nia 的 AI 产品经理求职笔记：从实习准备到入职初期的八个停靠点。">
+  <meta name="referrer" content="no-referrer">
+  <title>求职航线 · Nia's Voyage</title>
+  <link rel="icon" href="assets/nia.svg" type="image/svg+xml">
+  <script>
+    // Same saved palette as the homepage, applied before first paint.
+    try {
+      const theme = localStorage.getItem("nia.theme")
+      if (theme === "cream" || theme === "night") document.documentElement.dataset.theme = theme
+    } catch {}
+  </script>
+  <style>
+    :root{
+      color-scheme:light;
+      --font:"PingFang SC","Hiragino Sans GB","Microsoft Yahei",sans-serif;
+      --cover:#dfeffd;--bg:#fff;--sea:#edf6fb;--ink:#0c3147;--title:#173b51;--body:#395365;
+      --accent:#105d90;--on:#fff;--muted:#507287;--num:#35769a;--line:#cbdfea;
+    }
+    :root[data-theme="cream"]{
+      --cover:#fff4e5;--bg:#fffaf3;--sea:#f8eae0;--ink:#472422;--title:#542e29;--body:#64453b;
+      --accent:#a32a38;--on:#fff;--muted:#805851;--num:#ac4945;--line:#e6cdc1;
+    }
+    :root[data-theme="night"]{
+      color-scheme:dark;
+      --cover:#102238;--bg:#101f31;--sea:#193047;--ink:#edf5fc;--title:#eff5fa;--body:#c4d4e4;
+      --accent:#85e7d6;--on:#092735;--muted:#abc4d6;--num:#89d9d5;--line:#355064;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--font)}
+    h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+    ul,ol{padding:0;list-style:none}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+    .wrap{width:min(1080px,100% - 48px);margin-inline:auto}
+
+    .top{background:var(--cover)}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+    .logo{display:inline-flex;align-items:center;gap:7px;font:italic 700 clamp(20px,2.4vw,26px)/1.2 Georgia,serif;letter-spacing:-.035em;text-decoration:none;color:var(--ink)}
+    .logo svg{width:1.13em;height:1.13em}
+    .logo path.s1{fill:var(--accent)}.logo path.s2{fill:var(--accent);opacity:.63}
+    .bar-right{display:flex;align-items:center;gap:clamp(8px,2vw,22px)}
+    .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+    .back:hover{color:var(--accent)}
+    .back svg{width:17px;height:17px}
+    .palette{display:flex;align-items:center;padding:0 4px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 48%,transparent)}
+    .palette button{width:36px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+    .palette button::before{content:"";width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,var(--sw-bg) 49%,var(--sw-ink) 51%);box-shadow:inset 0 0 0 1px rgb(25 38 54 / .19)}
+    .palette button[aria-pressed="true"]::before{outline:1.7px solid var(--ink);outline-offset:2px}
+    .palette [data-palette="mist"]{--sw-bg:#dfeffd;--sw-ink:#1762a6}
+    .palette [data-palette="cream"]{--sw-bg:#fff4e5;--sw-ink:#b1303c}
+    .palette [data-palette="night"]{--sw-bg:#102238;--sw-ink:#85e7d6}
+
+    .hero{padding:clamp(20px,4vw,44px) 0 clamp(28px,4vw,40px)}
+    .eyebrow{font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--num)}
+    .eyebrow i{font-family:Georgia,serif;letter-spacing:.02em}
+    h1{font-size:clamp(28px,4.2vw,42px);font-weight:600;line-height:1.25;letter-spacing:.01em;margin-top:8px;color:var(--ink)}
+    .lede{margin-top:10px;font-size:clamp(14px,1.6vw,16px);color:var(--body);max-width:40em}
+
+    .chart-scroll{display:none;margin-top:clamp(20px,3vw,30px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;border-radius:16px;-webkit-overflow-scrolling:touch}
+    .voyage-on .chart-scroll{display:block}
+    .chart{display:block;position:relative;min-width:760px;border-radius:16px;background:var(--sea);border:1px solid var(--line);aspect-ratio:1000/340;overflow:hidden}
+    .chart svg.sea{position:absolute;inset:0;width:100%;height:100%}
+    .zone2{fill:color-mix(in srgb,var(--accent) 6%,transparent)}
+    .divider{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 6;opacity:.6}
+    .wave{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;opacity:.35}
+    .route{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75}
+    .wake{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+    .boat .hull{fill:var(--ink)}
+    .boat .sail1{fill:var(--accent)}
+    .boat .sail2{fill:var(--accent);opacity:.6}
+    .tower{fill:var(--bg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+    .lamp{fill:var(--accent)}
+    .beam{fill:var(--accent);opacity:.1;transition:opacity .4s}
+    .chart.at-end .beam{opacity:.26}
+    .zone-label{position:absolute;top:5.5%;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--num)}
+    .zone-label i{font:italic 400 13px Georgia,serif;margin-left:6px;opacity:.85}
+    .z1{left:3%}.z2{left:62.5%}
+    .hint{display:none;margin-top:10px;font-size:13px;color:var(--muted)}
+    .voyage-on .hint{display:flex;align-items:center;gap:6px}
+    .hint svg{width:16px;height:16px;flex:none;color:var(--accent)}
+    .hint .touch{display:none}
+
+    .port{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;text-decoration:none;color:var(--ink);border-radius:50%}
+    .port .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.6px solid var(--accent);color:var(--accent);font:italic 400 13px/1 Georgia,serif;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+    .port.seen .dot{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+    .port[aria-current="step"] .dot{background:var(--accent);color:var(--on);transform:scale(1.14);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+    .port .name{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(13px,1.45vw,15px);font-weight:600;line-height:1.3;transition:color .2s}
+    .port.up .name{bottom:calc(100% + 1px)}
+    .port.down .name{top:calc(100% + 1px)}
+    .port:hover .name,.port[aria-current="step"] .name{color:var(--accent)}
+    .port:hover .dot{transform:scale(1.12)}
+    .port[aria-current="step"]:hover .dot{transform:scale(1.14)}
+    .port:focus-visible{outline-offset:0;border-radius:50%}
+
+    .logbook{padding:clamp(28px,4vw,44px) 0 8px}
+    .log{scroll-margin-top:16px}
+    .log-head{display:flex;align-items:flex-start;gap:16px}
+    .log-no{font:italic 400 clamp(34px,4vw,44px)/1 Georgia,serif;color:var(--num);letter-spacing:-.02em;min-width:1.4em}
+    .stage{font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+    .log h2{font-size:clamp(21px,2.4vw,26px);font-weight:600;line-height:1.35;color:var(--title);margin-top:2px}
+    .log-body{margin-top:18px;max-width:760px}
+    .items{display:grid;grid-template-columns:8.5em 1fr;gap:14px 20px}
+    .items dt{font-weight:600;color:var(--num);font-size:15px;line-height:1.75}
+    .items dd{color:var(--body);font-size:15.5px;line-height:1.85}
+    .items dd>ul:not(.chips){margin-top:8px;display:grid;gap:4px}
+    .items dd>ul:not(.chips) li{position:relative;padding-left:1.1em}
+    .items dd>ul:not(.chips) li::before{content:"";position:absolute;left:.15em;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .chips li{padding:2px 12px;border-radius:99px;background:var(--sea);border:1px solid var(--line);color:var(--title);font-size:14.5px;line-height:1.8}
+    .chips .plus{padding:0;border:0;background:none;color:var(--muted);font-weight:500}
+    .chips+p{margin-top:6px}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+    .checks li{display:flex;gap:10px;align-items:flex-start;color:var(--body);font-size:15.5px;line-height:1.7}
+    .checks svg{flex:none;width:18px;height:18px;margin-top:.22em;color:var(--accent)}
+    .numbered{display:grid;gap:10px;counter-reset:n}
+    .numbered li{display:flex;gap:12px;color:var(--body);font-size:15.5px;line-height:1.8}
+    .numbered li::before{counter-increment:n;content:counter(n);flex:none;width:24px;height:24px;margin-top:.2em;border-radius:50%;display:grid;place-items:center;background:var(--sea);border:1px solid var(--line);color:var(--num);font:italic 400 13px/1 Georgia,serif}
+    .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+    .flow li{padding:1px 11px;border-radius:6px;background:var(--sea);border:1px solid var(--line);color:var(--title);font-size:14px;line-height:1.8}
+    .flow li.arrow{padding:0;border:0;background:none;color:var(--muted)}
+    .flow li.peak{background:var(--accent);border-color:var(--accent);color:var(--on)}
+    .abbr{font-weight:400;color:var(--muted);font-size:13px;display:block;line-height:1.4}
+
+    .pager{display:none;justify-content:space-between;gap:16px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+    .pager button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 15px/1.4 var(--font);cursor:pointer}
+    .pager button:hover{color:var(--accent)}
+    .pager button[hidden]{display:inline-flex;visibility:hidden}
+    .pager small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+    .pager svg{width:18px;height:18px;flex:none}
+    .pager .next{text-align:right;margin-left:auto}
+
+    .cta{margin:clamp(36px,5vw,56px) 0 0;padding:clamp(22px,3vw,30px);border-radius:16px;background:var(--sea);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+    .cta h3{font-size:18px;font-weight:600;color:var(--title)}
+    .cta p{color:var(--body);font-size:15px;margin-top:2px}
+    .cta-links{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;font-size:15px;font-weight:550;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent)}
+    .btn.fill{background:var(--accent);color:var(--on)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn svg{width:18px;height:18px}
+    footer{display:flex;justify-content:space-between;gap:16px;padding:28px 0 36px;font-size:13px;color:var(--muted)}
+    footer a{text-decoration:none}
+    footer a:hover{color:var(--accent)}
+    footer .sig{font:italic 700 15px Georgia,serif;letter-spacing:-.02em}
+
+    /* Desktop: the chart is the navigation and one log is shown at a time. */
+    /* With JavaScript: the chart is the navigation and one log is shown at a time, at every width. */
+    .voyage-on .log:not(.on){display:none}
+    .voyage-on .pager{display:flex}
+    .voyage-on .logbook-card{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px)}
+    @media (max-width:819.98px){
+      .wrap{width:min(1080px,100% - 36px)}
+      .bar{min-height:64px}
+      .back span{display:none}
+      .hint .mouse{display:none}.hint .touch{display:inline}
+      .items{grid-template-columns:1fr;gap:4px}
+      .items dd+dt{margin-top:12px}
+      .checks{grid-template-columns:1fr}
+      .voyage-on .log-head{gap:12px}
+      .voyage-on .log-no{font-size:32px}
+      /* Without JavaScript every log is stacked along a vertical route. */
+      body:not(.voyage-on) .logbook-card{position:relative}
+      body:not(.voyage-on) .logbook-card::before{content:"";position:absolute;left:17px;top:18px;bottom:40px;border-left:2px dotted color-mix(in srgb,var(--accent) 45%,transparent)}
+      body:not(.voyage-on) .log{position:relative;padding:0 0 34px 50px}
+      body:not(.voyage-on) .log-head{gap:0}
+      body:not(.voyage-on) .log-no{position:absolute;left:0;top:0;width:36px;height:36px;min-width:0;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.6px solid var(--accent);color:var(--accent);font-size:14px}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      .bob{animation:bob 2.6s ease-in-out infinite}
+      @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}
+      .voyage-on .log.on{animation:rise .35s ease-out}
+      .wave{transform-box:fill-box;animation:drift 4.5s ease-in-out infinite alternate}
+      .wave:nth-of-type(2n){animation-duration:6s;animation-delay:-2.5s}
+      @keyframes drift{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+      .beam{transform-box:view-box;transform-origin:958px 95px;animation:sweep 3.6s ease-in-out infinite alternate}
+      @keyframes sweep{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+      .lamp{animation:blink 1.8s ease-in-out infinite}
+      @keyframes blink{50%{opacity:.45}}
+      .port.next-up .dot{animation:ping 1.6s ease-out infinite}
+      @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}100%{box-shadow:0 0 0 13px transparent}}
+      @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    }
+    @media print{
+      :root{--cover:#fff;--bg:#fff;--sea:#f3f7fa}
+      .bar-right,.chart-scroll,.pager,.cta-links,.hint{display:none!important}
+      .voyage-on .log:not(.on){display:block!important}
+      .voyage-on .logbook-card{border:0;padding:0}
+      .log{break-inside:avoid;padding:14px 0!important;border-top:1px solid var(--line)}
+      .items{grid-template-columns:8.5em 1fr;gap:10px 20px}
+      .items dd+dt{margin-top:0}
+      .logbook-card::before,#port-1::before,#port-6::before{display:none!important}
+      .log{padding-left:0!important}
+      .log-head{gap:16px}
+      .log-no{position:static;width:auto;height:auto;border:0;background:none!important;display:block;font-size:30px}
+      .cta{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap bar">
+      <a class="logo" href="index.html" aria-label="Nia's Voyage 首页">
+        <svg viewBox="0 0 36 34" aria-hidden="true"><path class="s1" d="M19 2C13 12 6 18 3 22L17 21Z"/><path class="s2" d="M21 6Q29 15 31 22L20 21Z"/><path d="M2 25Q8 22 17 25T34 25M8 30Q11 28.5 17 30T28 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+        <span lang="en">Nia's Voyage</span>
+      </a>
+      <div class="bar-right">
+        <a class="back" href="index.html#career" aria-label="返回职业探索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>返回职业探索</span>
+        </a>
+        <div class="palette" role="group" aria-label="切换页面风格">
+          <button type="button" data-palette="mist" aria-label="雾蓝" title="雾蓝"></button>
+          <button type="button" data-palette="cream" aria-label="奶油红" title="奶油红"></button>
+          <button type="button" data-palette="night" aria-label="深海夜" title="深海夜"></button>
+        </div>
+      </div>
+    </div>
+
+    <header class="wrap hero">
+      <p class="eyebrow">职业探索 / 求职准备 · <i lang="en">Career Notes</i></p>
+      <h1>AI 产品经理求职航线</h1>
+      <p class="lede">从实习准备到入职初期，我把求职路上的八个关键环节记成一条航线。</p>
+
+      <div class="chart-scroll">
+      <nav class="chart" aria-label="求职航线：八个停靠点">
+        <svg class="sea" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="zone2" x="600" y="0" width="400" height="340"/>
+          <line class="divider" x1="600" y1="0" x2="600" y2="340"/>
+          <path class="wave" d="M120 300q8-7 16 0t16 0t16 0"/>
+          <path class="wave" d="M350 292q8-7 16 0t16 0"/>
+          <path class="wave" d="M520 70q8-7 16 0t16 0t16 0"/>
+          <path class="wave" d="M240 60q8-7 16 0t16 0"/>
+          <path class="wave" d="M780 80q8-7 16 0t16 0t16 0"/>
+          <path class="wave" d="M690 300q8-7 16 0t16 0"/>
+          <path class="beam" d="M952 96 L860 62 L860 120 Z"/>
+          <path class="tower" d="M946 160 L950 102 L966 102 L970 160 Z"/>
+          <rect class="tower" x="947" y="88" width="22" height="14" rx="2"/>
+          <circle class="lamp" cx="958" cy="95" r="4"/>
+          <path class="tower" d="M944 84 L958 74 L972 84 Z"/>
+          <path class="tower" d="M934 162 L982 162" />
+          <path class="route" id="route"/>
+          <path class="wake" id="wake"/>
+          <g class="boat" id="boat"><g class="bob">
+            <path class="sail1" d="M-1-4V-30L-15-4Z"/>
+            <path class="sail2" d="M2-4V-25L13-4Z"/>
+            <path class="hull" d="M-17-2H17L11 6H-11Z"/>
+          </g></g>
+        </svg>
+        <span class="zone-label z1">01–05　实习准备<i lang="en">Before</i></span>
+        <span class="zone-label z2">06–08　入职初期<i lang="en">Landing</i></span>
+      </nav>
+      </div>
+      <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a5.5 5.5 0 0 1-4.4-2.3L4.6 14a1.5 1.5 0 0 1 2.3-1.9L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">点击任意港口，帆船会驶向那一站；也可以用键盘 ← → 切换</span><span class="touch">左右滑动航线，点击港口，帆船会驶向那一站</span></p>
+    </header>
+  </div>
+
+  <main class="wrap logbook">
+    <div class="logbook-card" id="logbook">
+
+      <article class="log" id="port-1" data-stage="实习准备" data-name="执行力" data-xy="70,215">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">01</span>
+          <div><p class="stage">实习准备 · 第 1 站</p><h2>执行力</h2></div>
+        </div>
+        <dl class="items log-body">
+          <dt>线下</dt>
+          <dd>招聘负责人建议：Vibe Coding 项目尚不成熟、缺少强相关实习时，线下沟通是争取 AI 产品经理实习的有效渠道，能让面试官看到简历之外的潜质：
+            <ul>
+              <li>能否大方地与陌生人交流技术话题</li>
+              <li>是否保有好奇心</li>
+              <li>对国内外 AI 产品的优劣是否有自己的判断</li>
+              <li>日常用过哪些 Skill，是否搭建过提效工作流</li>
+            </ul>
+          </dd>
+          <dt>线上</dt>
+          <dd>以真诚的销售思维介绍自己：保持主体性，把自己当作一件产品来介绍；以平等姿态进入对话，而非以低位心态求取机会。</dd>
+        </dl>
+      </article>
+
+      <article class="log" id="port-2" data-stage="实习准备" data-name="简历修改" data-xy="180,125">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">02</span>
+          <div><p class="stage">实习准备 · 第 2 站</p><h2>简历修改</h2></div>
+        </div>
+        <dl class="items log-body">
+          <dt>模板</dt>
+          <dd>参照学校就业指导中心（CDC）的简历模板。</dd>
+          <dt>金融科技公司<br>招聘负责人</dt>
+          <dd>无需删除原有的非 AI 项目，补充两个左右 Vibe Coding 项目即可。项目须呈现量化结果，如工作台访客量、使用人群及其满意度。数据科学实习偏后端，与 AI 产品经理岗位相关性较弱，可压缩篇幅。</dd>
+          <dt>制造业<br>招聘负责人</dt>
+          <dd>
+            <p>更看重候选人特质：</p>
+            <ul class="chips" style="margin-top:8px">
+              <li>大方</li><li>有探索欲</li><li>表达清晰</li><li>低 ego</li><li>谦逊</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+
+      <article class="log" id="port-3" data-stage="实习准备" data-name="能力护城河" data-xy="290,215">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">03</span>
+          <div><p class="stage">实习准备 · 第 3 站</p><h2>明确能力护城河</h2></div>
+        </div>
+        <dl class="items log-body">
+          <dt>判断标准</dt>
+          <dd>哪些事我做起来轻松且高效？</dd>
+          <dt>我的组合</dt>
+          <dd>
+            <ul class="chips">
+              <li>英语口语</li><li class="plus" aria-hidden="true">+</li><li>社交能力</li><li class="plus" aria-hidden="true">+</li><li>达到及格线的技术理解</li>
+            </ul>
+          </dd>
+          <dt>探索方向</dt>
+          <dd>
+            <ul class="chips">
+              <li>互联网银行的电商出海</li><li>制造业出海</li><li>大厂海外事业部</li>
+            </ul>
+          </dd>
+          <dt>希望培养</dt>
+          <dd>在跨国企业中培养两方面能力：跨文化沟通能力；本地市场洞察。</dd>
+        </dl>
+      </article>
+
+      <article class="log" id="port-4" data-stage="实习准备" data-name="岗位与行业" data-xy="400,125">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">04</span>
+          <div><p class="stage">实习准备 · 第 4 站</p><h2>岗位与行业选择</h2></div>
+        </div>
+        <dl class="items log-body">
+          <dt>岗位</dt>
+          <dd>结合性格与优势，暂定产品经理。</dd>
+          <dt>行业</dt>
+          <dd>聚焦出海相关方向。依据政策判断方向，选定后坚定投入；能否赶上风口无法预判，因此同步做好风险管理，发现方向不对及时调整。</dd>
+        </dl>
+      </article>
+
+      <article class="log" id="port-5" data-stage="实习准备" data-name="资源储备" data-xy="510,215">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">05</span>
+          <div><p class="stage">实习准备 · 第 5 站</p><h2>资源储备</h2></div>
+        </div>
+        <dl class="items log-body">
+          <dt>难点</dt>
+          <dd>分寸难以把握。我曾在没想清楚要请教什么时就开始提问，目标不明确，有人不愿为此花时间。</dd>
+          <dt>目标</dt>
+          <dd>每次交流的直接目标是留下联系方式（微信或邮箱）。</dd>
+          <dt>原则</dt>
+          <dd>交流以分享个人成长为主，不带功利目的，不预设对方会提供求职帮助。把自己当作潜在贵人的「养成系」，让对方持续看到我的成长；是否伸出援手取决于对方，有人相助即是额外收获。</dd>
+          <dt>渠道</dt>
+          <dd>
+            <ul class="chips">
+              <li>学校参访活动</li><li>嘉宾分享会</li><li>师兄师姐</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+
+      <article class="log" id="port-6" data-stage="入职初期" data-name="考察要点" data-xy="690,125">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">06</span>
+          <div><p class="stage">入职初期 · 第 6 站</p><h2>考察要点</h2></div>
+        </div>
+        <ul class="checks log-body">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>薪酬</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>工作范围</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>团队架构</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>团队氛围</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>负责人是否兼具技术与管理能力</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>本职工作之外，是否有探索新业务的空间</li>
+        </ul>
+      </article>
+
+      <article class="log" id="port-7" data-stage="入职初期" data-name="能力培养" data-xy="800,215">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">07</span>
+          <div><p class="stage">入职初期 · 第 7 站</p><h2>能力培养</h2></div>
+        </div>
+        <ol class="numbered log-body">
+          <li>理解 AI 相关术语。</li>
+          <li>理解不同岗位的视角与话语体系，找到与各岗位最有效的沟通方式。</li>
+        </ol>
+      </article>
+
+      <article class="log" id="port-8" data-stage="入职初期" data-name="心态迭代" data-xy="905,215">
+        <div class="log-head">
+          <span class="log-no" aria-hidden="true">08</span>
+          <div><p class="stage">入职初期 · 第 8 站</p><h2>心态迭代</h2></div>
+        </div>
+        <dl class="items log-body">
+          <dt>AGI / ASI</dt>
+          <dd>
+            <ol class="flow" aria-label="把自己当作模型来训练">
+              <li>训练</li><li class="arrow" aria-hidden="true">→</li><li>泛化</li><li class="arrow" aria-hidden="true">→</li><li>验证</li><li class="arrow" aria-hidden="true">→</li><li class="peak">越过临界点，涌现</li>
+            </ol>
+            <p>把自己当作模型来训练，并持续追问：我的训练集、验证集、测试集分别从哪里来？</p>
+          </dd>
+          <dt>RSI<span class="abbr">递归式自我改进</span></dt>
+          <dd>将训练集与验证集中的经验归类，从具体走向抽象、提炼共性，再到新场景（测试集）中检验，并据此迭代。</dd>
+          <dt>BTE</dt>
+          <dd>切换视角，洞察未被说出口的需求。</dd>
+        </dl>
+      </article>
+
+      <div class="pager" aria-label="切换停靠点">
+        <button type="button" class="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>上一站</small><b></b></span></button>
+        <button type="button" class="next"><span><small>下一站</small><b></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div>
+        <h3 id="cta-title">想聊聊具体经历？</h3>
+        <p>这份笔记只写了框架。面试细节和我的取舍，欢迎加微信细聊。</p>
+      </div>
+      <div class="cta-links">
+        <a class="btn fill" href="assets/wechat.jpg" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.6 3C4.9 3 1 6.1 1 10c0 2.2 1.2 4.1 3.1 5.4l-.8 2.7 3-1.6c.9.3 1.8.5 2.8.5a6 6 0 0 1-.3-1.8c0-3.8 3.7-6.8 8.2-6.8l1.1.1C17.3 5.3 13.8 3 9.6 3Z"/><path d="M23.4 15.2c0-3.2-3-5.6-6.7-5.6S10 12 10 15.2s3 5.6 6.7 5.6c.9 0 1.7-.1 2.5-.4l2.5 1.3-.7-2.2c1.5-1 2.4-2.6 2.4-4.3Z"/></svg>
+          微信二维码
+        </a>
+        <a class="btn" href="mailto:xuniyeapp@163.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+          发邮件
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="index.html#career">← 返回职业探索</a>
+    <span class="sig" lang="en">Nia's Voyage</span>
+  </footer>
+
+  <script>
+  (()=>{
+    // Palette: shared with the homepage through localStorage.
+    const page=document.documentElement
+    const swatches=[...document.querySelectorAll("[data-palette]")]
+    const meta=document.querySelector('meta[name="theme-color"]')
+    function setTheme(name){
+      if(!swatches.some(b=>b.dataset.palette===name))name="mist"
+      page.dataset.theme=name
+      swatches.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.palette===name)))
+      meta.content=getComputedStyle(page).getPropertyValue("--cover").trim()
+    }
+    setTheme(page.dataset.theme)
+    swatches.forEach(b=>b.addEventListener("click",()=>{
+      setTheme(b.dataset.palette)
+      try{localStorage.setItem("nia.theme",b.dataset.palette)}catch{}
+    }))
+    window.addEventListener("storage",e=>{if(e.key==="nia.theme")setTheme(e.newValue)})
+
+    // Voyage chart
+    const logs=[...document.querySelectorAll(".log")]
+    const chart=document.querySelector(".chart")
+    const svg=chart.querySelector("svg")
+    const route=document.getElementById("route"), wake=document.getElementById("wake"), boat=document.getElementById("boat")
+    const pts=logs.map(l=>l.dataset.xy.split(",").map(Number))
+    const start=[0,262]
+    let d="M"+start+" C"+(start[0]+40)+" "+start[1]+" "+(pts[0][0]-40)+" "+pts[0][1]+" "+pts[0]
+    const prefixes=[d]
+    for(let i=1;i<pts.length;i++){
+      const [x0,y0]=pts[i-1],[x1,y1]=pts[i],h=(x1-x0)/2
+      d+=" C"+(x0+h)+" "+y0+" "+(x1-h)+" "+y1+" "+x1+" "+y1
+      prefixes.push(d)
+    }
+    route.setAttribute("d",d); wake.setAttribute("d",d)
+    const probe=document.createElementNS("http://www.w3.org/2000/svg","path")
+    probe.style.visibility="hidden"; svg.append(probe)
+    const stops=prefixes.map(p=>{probe.setAttribute("d",p);return probe.getTotalLength()})
+    probe.remove()
+    const total=route.getTotalLength()
+    wake.style.strokeDasharray=total+" "+total
+
+    // Port buttons are links, so the page still works without JavaScript.
+    const ports=logs.map((log,i)=>{
+      const [x,y]=pts[i]
+      const a=document.createElement("a")
+      a.className="port "+(y<170?"up":"down")
+      a.href="#"+log.id
+      a.style.left=x/10+"%"; a.style.top=y/3.4+"%"
+      a.setAttribute("aria-label","第 "+(i+1)+" 站："+log.dataset.name)
+      a.innerHTML='<span class="dot" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><span class="name" aria-hidden="true"></span>'
+      a.querySelector(".name").textContent=log.dataset.name
+      chart.append(a)
+      return a
+    })
+
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)")
+    const scroller=document.querySelector(".chart-scroll")
+    let at=-1,s=0,frame=0,dir=1
+    function place(len){
+      s=Math.max(0,Math.min(total,len))
+      const p=route.getPointAtLength(s), q=route.getPointAtLength(Math.min(total,s+2))
+      const tilt=Math.max(-16,Math.min(16,Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI*.5))
+      boat.setAttribute("transform","translate("+p.x.toFixed(1)+" "+p.y.toFixed(1)+") rotate("+tilt.toFixed(1)+") scale("+dir+" 1)")
+      wake.style.strokeDashoffset=String(total-s)
+    }
+    function sail(to){
+      cancelAnimationFrame(frame)
+      const from=s, span=to-from
+      dir=span<0?-1:1
+      if(reduce.matches||Math.abs(span)<1){place(to);return}
+      const t0=performance.now(), dur=Math.max(380,Math.min(1500,Math.abs(span)*1.5))
+      const step=now=>{
+        const u=Math.min(1,(now-t0)/dur), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2
+        place(from+span*e)
+        if(u<1)frame=requestAnimationFrame(step); else dir=1, place(to)
+      }
+      frame=requestAnimationFrame(step)
+    }
+    const prev=document.querySelector(".pager .prev"), next=document.querySelector(".pager .next")
+    function go(i,{animate=true,focus=false,scroll=false}={}){
+      i=Math.max(0,Math.min(logs.length-1,i))
+      logs.forEach((l,k)=>l.classList.toggle("on",k===i))
+      ports.forEach((p,k)=>{
+        p.classList.toggle("seen",k<i)
+        p.classList.toggle("next-up",k===i+1)
+        k===i?p.setAttribute("aria-current","step"):p.removeAttribute("aria-current")
+      })
+      chart.classList.toggle("at-end",i===logs.length-1)
+      const target=stops[i]-36
+      animate&&at!==-1?sail(target):place(target)
+      prev.hidden=i===0; next.hidden=i===logs.length-1
+      if(i>0)prev.querySelector("b").textContent=logs[i-1].dataset.name
+      if(i<logs.length-1)next.querySelector("b").textContent=logs[i+1].dataset.name
+      // Adding a fragment during initial load can scroll the chart out of view.
+      if(at!==-1&&history.replaceState)history.replaceState(null,"","#"+logs[i].id)
+      at=i
+      if(focus)ports[i].focus({preventScroll:true})
+      // On narrow screens the chart scrolls sideways: keep the current port in view.
+      if(scroller.scrollWidth>scroller.clientWidth+1){
+        const left=ports[i].offsetLeft-scroller.clientWidth/2
+        scroller.scrollTo({left,behavior:animate&&!reduce.matches?"smooth":"auto"})
+      }
+      if(scroll){
+        const card=document.getElementById("logbook").getBoundingClientRect()
+        if(card.top<0||card.top>innerHeight*.75)document.getElementById("logbook").scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"start"})
+      }
+    }
+    ports.forEach((p,i)=>p.addEventListener("click",e=>{
+      e.preventDefault(); go(i)
+    }))
+    chart.addEventListener("keydown",e=>{
+      if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return
+      e.preventDefault(); go(at+(e.key==="ArrowRight"?1:-1),{focus:true})
+    })
+    prev.addEventListener("click",()=>go(at-1,{scroll:true}))
+    next.addEventListener("click",()=>go(at+1,{scroll:true}))
+
+    document.body.classList.add("voyage-on")
+    const fromHash=logs.findIndex(l=>"#"+l.id===location.hash)
+    go(fromHash<0?0:fromHash,{animate:false})
+    // First visit: the boat sails in from the left edge to the first port.
+    if(fromHash<0&&!reduce.matches){
+      place(0)
+      setTimeout(()=>{if(at===0&&s===0)sail(stops[0]-36)},450)
+    }
+  })()
+  </script>
+</body>
+</html>

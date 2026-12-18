@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6fc">
+<title>玑衡 · 市场晨报演示</title>
+<style>
+:root{--ink:#1b2542;--sub:#5a6882;--blue:#315cce;--line:#dfe5f1;--paper:#f4f6fc;--pos:#087867;--neg:#c04851}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;color:var(--ink);background:var(--paper);line-height:1.6;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;cursor:pointer;padding:0}
+a{color:var(--blue);text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5380f9;outline-offset:3px}
+h1,h2,h3,p,dl,dt,dd,figure{margin:0}
+h1{font-weight:670;font-size:clamp(26px,3vw,34px);line-height:1.32}
+h2{font-size:19px;font-weight:620}
+h3{font-size:15px;font-weight:610;margin:20px 0 6px;color:#244694}
+.wrap{width:min(1160px,92%);margin:0 auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{height:72px}
+.brand{display:flex;align-items:center;gap:11px;line-height:1.15;font-size:23px;font-weight:700;letter-spacing:.04em}
+.brand small{font-size:12px;font-weight:650;color:var(--sub);letter-spacing:.1em;border-left:1px solid #cbd4ec;padding:4px 0 4px 14px;margin-left:2px}
+.state{font-size:14px;color:#44588e;display:flex;gap:8px;align-items:center}
+.intro{margin:32px 0 22px}
+.intro p,.sub{color:var(--sub);font-size:14px}
+.intro p{font-size:15px;margin-top:6px}
+.switch{display:inline-flex;gap:4px;padding:4px;background:#e6ebf7;border-radius:11px;flex:none}
+.switch button{border-radius:8px;padding:8px 16px;line-height:1.55;color:#4b5d7f;font-size:15px;white-space:nowrap;min-height:40px}
+.switch button[aria-pressed=true]{color:#274fb8;background:#fff;box-shadow:0 2px 5px #1d356419;font-weight:620}
+.switch button:hover,.asset:hover{color:#193e9c;background:#f2f6ff}
+.grid{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(334px,1fr);gap:20px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:19px;background:#fff;padding:24px 26px;box-shadow:0 6px 20px #2b449004;min-width:0}
+.chart{display:flex;flex-direction:column}
+.chart .switch{background:#f3f5fb}
+.chart .switch button{padding:6px 11px;font-size:14px;min-height:34px}
+.assets{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:22px 0 12px}
+.asset{display:flex;flex-direction:column;text-align:left;gap:2px;align-items:flex-start;padding:10px 7px 9px;border:1px solid transparent;border-radius:10px;color:var(--sub);font-size:14px;line-height:1.5}
+.asset b{color:var(--ink);font-size:16px;letter-spacing:-.02em}
+.asset[aria-pressed=true]{background:#eff4ff;border-color:#c6d6ff;color:#315cce}
+.asset[aria-pressed=true] b{color:var(--blue)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.figure-head{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;font-size:14px;line-height:1.5;margin-top:7px;color:var(--sub)}
+.figure-head b{font-size:25px;letter-spacing:-.04em;font-weight:620}
+#graph{position:relative;height:232px;margin:12px 0 3px;flex:1 0 224px;touch-action:pan-y}
+#graph svg{display:block;overflow:visible;width:100%;height:100%}
+#plot{position:absolute;inset:0}
+#tip{background:#192a4a;color:white;position:absolute;pointer-events:none;padding:7px 11px;font-size:14px;border-radius:9px;top:2px;white-space:nowrap;box-shadow:0 4px 18px #13204921}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:12px;padding-top:17px}
+.metrics>div+div{padding-left:22px;border-left:1px solid var(--line)}
+dt{font-size:14px;color:var(--sub)}
+dd{font-size:22px;font-weight:590;line-height:1.4;letter-spacing:-.02em;margin-top:4px}
+.brief{display:flex;flex-direction:column;background:linear-gradient(153deg,#f4f7ff,#fff 38%,#fbfaff);border-color:#d1dcf6}
+.brief h2{display:flex;gap:9px;align-items:center}
+.brief .stamp{font-size:12px;color:#7a86a4;font-weight:650;letter-spacing:.13em}
+.brief .summary{font-size:21px;color:#233969;font-weight:630;line-height:1.52;letter-spacing:.01em;margin:22px 0 3px}
+.brief p{line-height:1.72;color:#44526c}
+.note{font-size:13px;margin:16px 0 14px;color:var(--sub)}
+.share{display:flex;gap:9px;margin-top:auto;padding-top:6px}
+.share button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:15px;font-weight:560;padding:11px 14px;background:var(--blue);color:#fff;flex:1}
+.share button:hover{background:#2049ae}
+.share button+button{color:var(--blue);background:#e9efff;flex:0 0 auto}
+.share button+button:hover{background:#d9e4ff}
+#manual{margin:13px 0 0}
+textarea{width:100%;height:9em;padding:10px;border-radius:9px;border:1px solid #b1c3e8;color:var(--ink);background:white}
+#reset{color:var(--blue);font-size:14px;border-bottom:1px solid currentColor}
+#reset:disabled{color:#7785a1;cursor:default;border:0}
+.mix{height:11px;overflow:hidden;display:flex;gap:2px;border-radius:50px;margin:22px 0 13px}
+.mix i{width:var(--portion);background:var(--swatch)}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;font-size:14px;color:#485470}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;background:var(--swatch);border-radius:3px}
+.legend b{font-weight:620;color:var(--ink)}
+.adjust{display:flex;gap:14px;align-items:center;margin:17px 0 11px;line-height:1.4}
+.adjust label{font-size:15px}
+input[type=range]{height:28px;flex:1;min-width:40px;accent-color:var(--blue);cursor:pointer;margin:0}
+output{font-weight:610;color:var(--blue);min-width:43px;text-align:right}
+.news{display:flex;flex-direction:column}
+.news article{display:flex;gap:12px;align-items:baseline;margin:13px 0 0}
+.news article+article{border-top:1px solid var(--line);padding-top:13px}
+.news small{font-size:13px;border-radius:6px;flex:none;padding:2px 8px;background:#f3f5fb}
+.news .pos{background:#e8f6f0}.news .neg{background:#fff0ef}
+footer{padding:24px 0 38px;color:var(--sub);font-size:14px}
+footer a{flex:none}
+@media(max-width:1050px){
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(325px,1fr);gap:14px}
+.card{padding:21px 20px}
+.asset{padding:8px 4px;align-items:center}
+.asset b{font-size:15px}.asset{font-size:13px}
+.metrics>div+div{padding-left:14px}
+}
+@media(max-width:920px){
+.wrap{width:min(740px,92%)}.grid{grid-template-columns:1fr;gap:16px}
+.intro{flex-wrap:wrap}.chart{grid-row:1}.brief{grid-row:3}
+.asset{align-items:flex-start;padding:9px;font-size:14px}
+}
+@media(max-width:620px){
+.wrap{width:93%}header .wrap{height:60px}.brand{font-size:20px}.brand small{display:none}
+.intro{margin:22px 0 17px}.intro p{line-height:1.6}.intro .switch{display:flex;width:100%}
+.intro button{flex:auto;padding:7px 6px;font-size:14px}
+.card{padding:18px 16px;border-radius:15px}
+h2{font-size:17px}.chart .switch{gap:2px}.chart .switch button{padding:4px 8px;font-size:13px}
+.assets{grid-template-columns:repeat(3,1fr);gap:4px 3px;margin:14px 0}
+.asset{padding:6px 7px;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:0 6px;font-size:13px}
+.asset b{font-size:14px}.asset span{font-size:12px}.asset .move{font-size:14px;grid-column:1/-1}
+#graph{height:192px;flex-basis:192px;margin-top:8px}
+.figure-head{margin-top:0;font-size:13px}.figure-head b{font-size:21px}
+.metrics{padding-top:14px}.metrics>div+div{padding-left:10px}
+dd{font-size:19px}dt{font-size:13px}.legend{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.adjust{gap:10px}.adjust label{font-size:14px}.sub{font-size:13px}
+.brief .summary{font-size:19px;margin-top:16px}
+footer.row{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:365px){
+.card{padding:15px 11px}.asset{gap:0 4px;padding:5px}
+.asset b{font-size:13px}.chart .row{gap:6px}.chart .switch button{padding:3px 6px}
+dt{font-size:12px}dd{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+ <div class="brand"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#315cce"/><path d="M8 23v-7m7 11V10m7 13V8m7 12v-6" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg>玑衡<small>MARKET PULSE</small></div>
+ <div class="state"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10M12 17v4M6 10h3l2-3 2 6 2-3h3"/></svg>离线演示 · 模拟数据</div>
+</div></header>
+<main class="wrap">
+ <div class="intro row">
+  <div><h1>市场晨报</h1><p>切换当日市场情景，调整组合权重，查看风险和沟通要点的变化。</p></div>
+  <div class="switch" role="group" aria-label="当日市场情景" id="scenario">
+   <button aria-pressed="true">温和上涨</button><button aria-pressed="false">利率上行</button><button aria-pressed="false">风险偏好回落</button>
+  </div>
+ </div>
+ <div class="grid">
+  <section class="card chart" aria-label="市场走势">
+   <div class="row"><h2>跨资产表现</h2>
+    <div class="switch" id="period" role="group" aria-label="回看交易日">
+     <button aria-pressed="false">5 日</button><button aria-pressed="true">20 日</button><button aria-pressed="false">60 日</button>
+    </div>
+   </div>
+   <div class="assets" id="assets" role="group" aria-label="展示对象与当日涨跌幅"></div>
+   <div class="figure-head"><span id="series"></span><b id="change"></b><span id="horizon"></span></div>
+   <figure id="graph" tabindex="0" aria-label="累计变动曲线，使用左右方向键查看数据">
+    <div id="plot"></div><div id="tip" hidden></div>
+   </figure>
+   <dl class="metrics" aria-label="所选时段的风险指标">
+    <div><dt>当日涨跌</dt><dd id="today"></dd></div>
+    <div><dt>最大回撤</dt><dd id="drawdown"></dd></div>
+    <div><dt>最差单日</dt><dd id="worst"></dd></div>
+   </dl>
+  </section>
+  <section class="card brief" aria-label="生成的晨报">
+   <div class="row"><h2><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="#315cce" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>晨报摘要</h2><span class="stamp">MORNING BRIEF</span></div>
+   <p class="summary" id="summary"></p>
+   <h3>市场概况</h3><p id="overview"></p>
+   <h3>组合风险</h3><p id="risk"></p>
+   <h3>客户沟通要点</h3><p id="talk"></p>
+   <div class="note">本页按离线规则生成摘要，未调用在线模型。</div>
+   <div class="share"><button id="copy" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span id="copyLabel" aria-live="polite">复制晨报</span></button>
+   <button type="button" id="save" title="下载晨报文本">下载 TXT</button></div>
+   <div id="manual" hidden><label for="plain" class="sub">已选中晨报内容，可直接复制。</label><textarea id="plain" readonly></textarea></div>
+  </section>
+  <section class="card portfolio">
+   <div class="row"><h2>模拟组合</h2><button id="reset" disabled>恢复默认</button></div>
+   <div class="mix" id="mix" aria-hidden="true"></div>
+   <div class="legend" id="legend"></div>
+   <div class="adjust"><label for="weight">股票权重</label><input type="range" id="weight" min="0" max="75" value="45" step="5"><output for="weight" id="weightOut">45%</output></div>
+   <p class="sub">股票和债券合计占 75%，美元与黄金权重固定。每天按相同权重计算，不计费用。VIX 仅作观察指标。</p>
+  </section>
+  <section class="card news">
+   <div class="row"><h2>新闻情绪</h2><span class="sub">虚构标题</span></div>
+   <div id="news"></div>
+  </section>
+ </div>
+</main>
+<footer class="wrap row"><span>所有行情、事件与组合均为虚构，仅供作品演示，不构成投资建议。</span><a href="https://github.com/sherry201029/market-risk-briefing-copilot" target="_blank" rel="noopener noreferrer">GitHub 完整项目</a></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const pct = v => (v>0.00005?'+':'') + (Math.abs(v)<.00005 ? '0.00' : (v*100).toFixed(2)) + '%';
+const cssSign = v => v>0?'pos':v<0?'neg':'';
+const labels = [
+  ['组合','全部','模拟组合'],['SPY','股票','SPY · 股票'],['TLT','债券','TLT · 长期美债'],
+  ['UUP','美元','UUP · 美元'],['GLD','黄金','GLD · 黄金'],['VIX','波动','VIX · 波动率指数']
+];
+const scenarios = [
+ {moves:[0.0124,-0.0031,0.0012,0.0046,-0.023],title:'股票走高，长期美债回落',
+  news:[['积极','多家企业公布高于预期的季度业绩'],['中性','市场等待下一轮通胀数据']],
+  context:'模拟新闻中，企业业绩好于预期。',
+  talk:'股票上涨带来的收益，有多少被债券下跌抵消了？'},
+ {moves:[-0.0088,-0.021,0.0095,-0.0064,0.047],title:'长期美债下跌，美元走强',
+  news:[['谨慎','通胀高于预期，长期债券价格承压'],['中性','市场关注下一次利率决议']],
+  context:'模拟新闻显示通胀高于预期。',
+  talk:'本次股债同时下跌，两者对组合的影响各有多大？'},
+ {moves:[-0.032,0.014,0.006,0.018,0.173],title:'股票回落，波动率指数上升',
+  news:[['谨慎','盈利预期转弱，股市波动加剧'],['积极','避险需求升温，黄金价格上涨']],
+  context:'模拟新闻中，盈利预期转弱，黄金需求升温。',
+  talk:'股票下跌时，债券与黄金的上涨能抵消多少组合损失？'}
+];
+const swatches=['#365dcc','#8f80df','#69aaa8','#e2b364'];
+let scenario=0, period=20, asset=0, weight=45, chart=[], briefText='', hovered=null, timer=0;
+// Identical sample history across scenarios. Only the last observation is replaced.
+let seed=4269;
+function noise(){seed=(Math.imul(1664525,seed)+1013904223)>>>0; return seed/2147483648-1}
+const historyData=Array.from({length:59},(_,day)=>{
+ const eq=.0011+.012*noise()+.003*Math.sin(day*.91);
+ return [eq,.0002+.007*noise()-.11*eq,.004*noise(),.0008+.009*noise(),.034*noise()-2.1*eq];
+});
+function stats(series){
+ let high=1,worst=1,drawdown=0,level=1;
+ const trace=[0];
+ for(const r of series){
+  level*=1+r; high=Math.max(high,level); worst=Math.min(worst,r);
+  drawdown=Math.min(drawdown,level/high-1);
+  trace.push(level-1);
+ }
+ return {trace,drawdown,worst,total:level-1,daily:series[series.length-1]};
+}
+function calculate(){
+ const w=[weight,75-weight,10,15];
+ const scene=scenarios[scenario];
+ const matrix=historyData.slice(1-period).concat([scene.moves]).map(row=>
+  [w.reduce((sum,n,i)=>sum+n*row[i]/100,0),...row]);
+ return {w,scene,series:labels.map((_,i)=>stats(matrix.map(row=>row[i])))};
+}
+function toggle(group,index){
+ Array.from(byId(group).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===index?'true':'false'));
+}
+function displayAmount(id,val){
+ const el=byId(id);el.className=cssSign(val);el.textContent=pct(val);
+}
+function drawGraph(){
+ if(chart.length<2)return;
+ const box=byId('graph'), W=box.clientWidth, H=box.clientHeight;
+ if(W<100||H<60)return;
+ const L=5,R=W-52,T=16,B=H-28,n=chart.length-1;
+ const span=Math.max(.0001,Math.max(...chart)-Math.min(...chart));
+ const hi=Math.max(...chart)+.09*span, lo=Math.min(...chart)-.09*span;
+ const intervals=Math.max(2,Math.min(6,Math.floor((B-T)/29)-1));
+ const target=(hi-lo)*100/intervals;
+ const unit=10**Math.floor(Math.log10(target));
+ const step=unit*[1,2,2.5,5,10].find(d=>d*unit>=target-1e-10);
+ const max=Math.ceil(hi*100/step)*step, min=Math.floor(lo*100/step)*step;
+ const x=i=>L+(R-L)*i/n, y=r=>T+(B-T)*(max-100*r)/(max-min);
+ const pos=i=>x(i).toFixed(1)+' '+y(chart[i]).toFixed(1);
+ let axes='';
+ for(let i=max;i>=min-.00001;i-=step){
+  const h=y(i/100).toFixed(1);
+  const label=(Math.abs(i)<.00001?0:Number(i.toFixed(2)))+'%';
+  axes+='<line x1="'+L+'" x2="'+R+'" y1="'+h+'" y2="'+h+'" stroke="'+(Math.abs(i)<.00001?'#b2c1dd':'#e5eaf5')+'" stroke-dasharray="'+(Math.abs(i)<.00001?'4 4':'none')+'"/>'+
+   '<text x="'+(W-1)+'" y="'+(+h+4)+'" text-anchor="end">'+label+'</text>';
+ }
+ const tickCount=W>520?5:3;
+ for(let j=0;j<=tickCount;j++){
+  const i=Math.round(j*n/tickCount);
+  axes+='<text x="'+x(i)+'" y="'+(H-5)+'" text-anchor="'+(j===0?'start':j===tickCount?'end':'middle')+'">'+(i===n?'当日':(n-i)+' 日前')+'</text>';
+ }
+ const shape='M'+chart.map((v,i)=>pos(i)).join(' L');
+ const path='<path d="'+shape+' L'+R+' '+B+' L'+L+' '+B+' Z" fill="url(#wash)"/><path d="'+shape+'" stroke="#315cce" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+ const point=hovered===null?n:Math.min(hovered,n);
+ const dot=(hovered===null?'':'<line x1="'+x(point)+'" y1="'+T+'" x2="'+x(point)+'" y2="'+B+'" stroke="#7293db" stroke-dasharray="3 4"/>')+
+ '<circle cx="'+x(point)+'" cy="'+y(chart[point])+'" r="8" fill="#315cce" fill-opacity=".15"/><circle cx="'+x(point)+'" cy="'+y(chart[point])+'" r="4.8" fill="#315cce" stroke="white" stroke-width="2"/>';
+ byId('plot').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#7597ff" stop-opacity=".33"/><stop offset="1" stop-color="#7092fc" stop-opacity=".01"/></linearGradient></defs><g fill="#63728c" font-size="12">'+axes+'</g>'+path+dot+'</svg>';
+ const tip=byId('tip');tip.hidden=hovered===null;
+ if(!tip.hidden){
+  tip.textContent=(point===n?'当日':(n-point)+' 日前')+'  '+pct(chart[point]);
+  tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(point)-tip.offsetWidth/2))+'px';
+  tip.style.top=(y(chart[point])>58?y(chart[point])-53:y(chart[point])+15)+'px';
+ }
+}
+function render(){
+ hovered=null;
+ const {w,scene,series}=calculate();
+ const portfolio=series[0],show=series[asset];
+ toggle('scenario',scenario);toggle('period',[5,20,60].indexOf(period));toggle('assets',asset);
+ labels.forEach(([code,name,full],i)=>{
+  displayAmount('move'+i,series[i].daily);
+  byId('move'+i).classList.add('move');
+  byId('assets').children[i].setAttribute('aria-label',full+'，当日涨跌 '+pct(series[i].daily));
+ });
+ byId('series').textContent=labels[asset][2];
+ displayAmount('change',show.total);
+ byId('horizon').textContent='近 '+period+' 个交易日累计变动';
+ displayAmount('today',show.daily);displayAmount('drawdown',show.drawdown);displayAmount('worst',show.worst);
+ byId('weightOut').textContent=weight+'%';byId('weight').value=weight;
+ byId('reset').disabled=weight===45;
+ byId('mix').innerHTML=w.map((v,i)=>'<i style="--portion:'+v+'%;--swatch:'+swatches[i]+'"></i>').join('');
+ byId('legend').innerHTML=w.map((v,i)=>'<span><i style="--swatch:'+swatches[i]+'"></i>'+labels[i+1][1]+' <b>'+v+'%</b></span>').join('');
+ byId('news').innerHTML=scene.news.map(([m,headline])=>'<article><small class="'+(m==='积极'?'pos':m==='谨慎'?'neg':'')+'">'+m+'</small><span>'+headline+'</span></article>').join('');
+ const pcts=scene.moves.map(pct);
+ const points=i=>(w[i]*scene.moves[i]).toFixed(2);
+ const parts=[
+  scene.title+'，组合当日 '+pct(portfolio.daily),
+  '股票 '+pcts[0]+'，长期美债 '+pcts[1]+'，美元 '+pcts[2]+'，黄金 '+pcts[3]+'。VIX '+pcts[4]+'。'+scene.context,
+  '近 '+period+' 个交易日组合累计 '+pct(portfolio.total)+'，最大回撤 '+pct(portfolio.drawdown)+'。按当前权重，今天股票、债券分别贡献 '+points(0)+' 和 '+points(1)+' 个百分点。',
+  scene.talk
+ ];
+ ['summary','overview','risk','talk'].forEach((id,i)=>byId(id).textContent=parts[i]);
+ briefText=['玑衡 · 模拟市场晨报','离线演示，所有行情与事件均为虚构，不构成投资建议。',parts[0],'市场概况\n'+parts[1],'组合权重\n'+w.map((v,i)=>labels[i+1][0]+' '+v+'%').join('  '),'组合风险\n'+parts[2],'模拟新闻\n'+scene.news.map(row=>row.join(' · ')).join('\n'),'客户沟通要点\n'+parts[3]].join('\n\n');
+ byId('manual').hidden=true;byId('copyLabel').textContent='复制晨报';
+ chart=show.trace;
+ byId('graph').setAttribute('aria-label',labels[asset][2]+'近'+period+'日累计变化'+pct(show.total)+'，使用左右方向键查看各日数值');
+ drawGraph();
+}
+byId('assets').innerHTML=labels.map(([code,label],i)=>'<button class="asset"><b>'+code+'</b><span>'+label+'</span><span class="move" id="move'+i+'"></span></button>').join('');
+function select(group,action){
+ Array.from(byId(group).children).forEach((el,i)=>el.addEventListener('click',()=>{action(i);render()}));
+}
+select('assets',i=>asset=i);
+select('period',i=>period=[5,20,60][i]);
+select('scenario',i=>scenario=i);
+byId('weight').addEventListener('input',e=>{weight=Number(e.target.value);asset=0;render()});
+byId('reset').addEventListener('click',()=>{weight=45;asset=0;render();byId('weight').focus()});
+const graph=byId('graph');
+function traceAt(event){
+ const x=event.clientX-graph.getBoundingClientRect().left-5;
+ const point=Math.max(0,Math.min(period,Math.round(period*x/Math.max(1,graph.clientWidth-57))));
+ if(hovered!==point){hovered=point;drawGraph()}
+}
+graph.addEventListener('pointermove',traceAt);
+graph.addEventListener('pointerdown',traceAt);
+function clearPoint(){
+ hovered=null;drawGraph();
+ graph.setAttribute('aria-label',labels[asset][2]+'近'+period+'日累计变化'+pct(chart[period])+'，使用左右方向键查看各日数值');
+}
+graph.addEventListener('pointerleave',clearPoint);
+graph.addEventListener('blur',clearPoint);
+graph.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){clearPoint();return}
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ hovered=Math.max(0,Math.min(period,(hovered??period)+(e.key==='ArrowLeft'?-1:1)));
+ drawGraph();
+ graph.setAttribute('aria-label',byId('tip').textContent);
+});
+byId('copy').addEventListener('click',async()=>{
+ let copied=false;
+ try{await navigator.clipboard.writeText(briefText);copied=true}catch{
+  byId('manual').hidden=false;const field=byId('plain');field.value=briefText;field.focus();field.select();
+  try{copied=document.execCommand('copy')}catch{}
+  if(copied){byId('manual').hidden=true;byId('copy').focus()}
+ }
+ clearTimeout(timer);byId('copyLabel').textContent=copied?'已复制晨报':'请手动复制';
+ timer=setTimeout(()=>byId('copyLabel').textContent='复制晨报',2300);
+});
+byId('save').addEventListener('click',()=>{
+ const url=URL.createObjectURL(new Blob(['\ufeff',briefText],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='玑衡-模拟市场晨报.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+render();
+if('ResizeObserver' in window)new ResizeObserver(drawGraph).observe(graph);
+else window.addEventListener('resize',drawGraph);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="600" viewBox="0 0 960 600" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft Yahei, sans-serif">
+<defs>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB"><feDropShadow dx="2" dy="15" stdDeviation="19" flood-color="#182334" flood-opacity=".16"/><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#182334" flood-opacity=".06"/></filter>
+ <filter id="soft" x="-45%" y="-80%" width="190%" height="260%"><feGaussianBlur stdDeviation="11"/></filter>
+ <clipPath id="window"><rect x="74" y="54" width="812" height="492" rx="24"/></clipPath>
+</defs><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0.00" stop-color="#e6eee6"/><stop offset="1.00" stop-color="#aec8b8"/></linearGradient>
+</defs><rect x="0" y="0" width="960" height="600" rx="0" fill="url(#bg)" />
+<rect x="74" y="54" width="812" height="492" rx="24" fill="#f5f7f2" filter="url(#shadow)"/>
+<g clip-path="url(#window)"><rect x="74" y="54" width="812" height="65" rx="0" fill="#fcfdfb" />
+<path d="M74 119H886" stroke="#dce5dc" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<rect x="103" y="69" width="36" height="36" rx="8" fill="#204c3a" />
+<text x="121" y="95" font-size="22" font-weight="650" text-anchor="middle" fill="#f9fff6" >拾</text>
+<text x="151" y="96" font-size="25" font-weight="720" text-anchor="start" fill="#172e21" >拾程</text>
+<text x="239" y="94" font-size="19" font-weight="600" text-anchor="start" fill="#1b4f37" >工作台首页</text>
+<path d="M238 118h95" stroke="#1b4f37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<text x="370" y="94" font-size="19" font-weight="450" text-anchor="start" fill="#627068" >旧记录归类</text>
+<rect x="757" y="71" width="98" height="32" rx="16" fill="#ebf3e7" />
+<text x="806" y="93" font-size="16" font-weight="540" text-anchor="middle" fill="#355540" >模拟数据</text>
+<defs><clipPath id="hero"><rect x="103" y="140" width="754" height="162" rx="19"/></clipPath><linearGradient id="hero-color" x1="0" y1="0" x2="1" y2="1"><stop offset="0.00" stop-color="#15382b"/><stop offset="1.00" stop-color="#285740"/></linearGradient>
+<pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M0 27V0H27" fill="none" stroke="#e0f6d3" opacity=".24"/></pattern></defs><g clip-path="url(#hero)"><rect x="103" y="140" width="754" height="162" rx="0" fill="url(#hero-color)" />
+<rect x="530" y="140" width="327" height="162" rx="0" fill="url(#grid)" />
+<g transform="translate(716 221)"><circle r="118" fill="#d2f2b8" opacity=".08"/><circle r="88" fill="#d2f2b8" fill-opacity=".08" stroke="#d9efc5" stroke-opacity=".6"/><circle r="54" fill="#d2f2b8" fill-opacity=".08" stroke="#d9efc5" stroke-opacity=".7"/><circle cx="37" cy="-39" r="5" opacity="1" fill="#cfe7a4"/>
+<circle cx="-73" cy="49" r="4" opacity="1" fill="#cfe7a4"/>
+<g transform="rotate(-12)"><rect x="-23" y="-23" width="46" height="46" rx="9" fill="#cde5ab" stroke="#eaf6d8" stroke-width="2"/>
+<path d="M-11 0l8 8L12 -8" stroke="#31573e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+</g></g></g><text x="135" y="211" font-size="37" font-weight="700" text-anchor="start" fill="#fafff5" >选择求职工作台</text>
+<text x="135" y="253" font-size="20" font-weight="450" text-anchor="start" fill="#dfeddd" >按求职阶段管理岗位、投递和复盘。</text>
+<rect x="103" y="320" width="369" height="90" rx="14" fill="white" stroke="#d8e1d9" stroke-width="1.5"/>
+<rect x="121" y="340" width="50" height="50" rx="13" fill="#f2e8da" />
+<g transform="translate(146 365)"><path d="M-10-2a8 8 0 1 0 16 0 8 8 0 0 0-16 0Zm14 6 6 6" stroke="#79502d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+</g><text x="190" y="359" font-size="23" font-weight="650" text-anchor="start" fill="#182921" >秋/春招试水</text>
+<text x="190" y="387" font-size="17" font-weight="450" text-anchor="start" fill="#53705e" >试投与练面</text>
+<path d="M437 359l6 6-6 6" stroke="#748c7c" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<rect x="488" y="320" width="369" height="90" rx="14" fill="white" stroke="#d8e1d9" stroke-width="1.5"/>
+<rect x="506" y="340" width="50" height="50" rx="13" fill="#e4efe3" />
+<g transform="translate(531 365)"><path d="M0 11V-1q-10 1-11-10 11-1 11 10Zm0 6Q0-6 11-6 11 5 0 5" stroke="#315741" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+</g><text x="575" y="359" font-size="23" font-weight="650" text-anchor="start" fill="#182921" >春季实习</text>
+<text x="575" y="387" font-size="17" font-weight="450" text-anchor="start" fill="#53705e" >跟进投递进度</text>
+<path d="M822 359l6 6-6 6" stroke="#748c7c" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<rect x="103" y="423" width="369" height="90" rx="14" fill="white" stroke="#d8e1d9" stroke-width="1.5"/>
+<rect x="121" y="443" width="50" height="50" rx="13" fill="#e1ecf6" />
+<g transform="translate(146 468)"><path d="M0-12v2M0 10v2M10 0h2M-12 0h2M-9-9l2 2M7 7l2 2M-9 9l2-2M7-7l2-2M-6 0a6 6 0 1 0 12 0 6 6 0 0 0-12 0Z" stroke="#365b75" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+</g><text x="190" y="462" font-size="23" font-weight="650" text-anchor="start" fill="#182921" >暑期实习</text>
+<text x="190" y="490" font-size="17" font-weight="450" text-anchor="start" fill="#53705e" >整理笔面试记录</text>
+<path d="M437 462l6 6-6 6" stroke="#748c7c" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<rect x="488" y="423" width="369" height="90" rx="14" fill="white" stroke="#d8e1d9" stroke-width="1.5"/>
+<rect x="506" y="443" width="50" height="50" rx="13" fill="#eee6f3" />
+<g transform="translate(531 468)"><path d="M-12-4 0-10l12 6L0 2Zm5 3v7q7 5 14 0v-7M12-3v9" stroke="#6a5076" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+</g><text x="575" y="462" font-size="23" font-weight="650" text-anchor="start" fill="#182921" >秋/春招</text>
+<text x="575" y="490" font-size="17" font-weight="450" text-anchor="start" fill="#53705e" >沉淀复盘笔记</text>
+<path d="M822 462l6 6-6 6" stroke="#748c7c" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+</g></svg>
