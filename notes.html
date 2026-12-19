@@ -144,6 +144,10 @@
     .btn.fill{background:var(--accent);color:var(--on)}
     .btn:hover{transform:translateY(-1px)}
     .btn svg{width:18px;height:18px}
+    .template-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .template-downloads .btn{gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--sea);font-size:14px;line-height:1.4}
+    .template-downloads .btn:hover{border-color:var(--accent)}
+    .template-downloads .btn svg{width:16px;height:16px;flex:none}
     footer{display:flex;justify-content:space-between;gap:16px;padding:28px 0 36px;font-size:13px;color:var(--muted)}
     footer a{text-decoration:none}
     footer a:hover{color:var(--accent)}
@@ -188,7 +192,7 @@
     }
     @media print{
       :root{--cover:#fff;--bg:#fff;--sea:#f3f7fa}
-      .bar-right,.chart-scroll,.pager,.cta-links,.hint{display:none!important}
+      .bar-right,.chart-scroll,.pager,.cta-links,.template-downloads,.hint{display:none!important}
       .voyage-on .log:not(.on){display:block!important}
       .voyage-on .logbook-card{border:0;padding:0}
       .log{break-inside:avoid;padding:14px 0!important;border-top:1px solid var(--line)}
@@ -290,13 +294,22 @@
         </div>
         <dl class="items log-body">
           <dt>模板</dt>
-          <dd>参照学校就业指导中心（CDC）的简历模板。</dd>
-          <dt>金融科技公司<br>招聘负责人</dt>
-          <dd>无需删除原有的非 AI 项目，补充两个左右 Vibe Coding 项目即可。项目须呈现量化结果，如工作台访客量、使用人群及其满意度。数据科学实习偏后端，与 AI 产品经理岗位相关性较弱，可压缩篇幅。</dd>
-          <dt>制造业<br>招聘负责人</dt>
           <dd>
-            <p>更看重候选人特质：</p>
-            <ul class="chips" style="margin-top:8px">
+            <p>参照学校就业指导中心（CDC）的简历模板。</p>
+            <div class="template-downloads">
+              <a class="btn" href="assets/templates/简历模版-中文版.docx" download="简历模版-中文版.docx" aria-label="下载简历模版-中文版（Word）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                简历模版-中文版
+              </a>
+              <a class="btn" href="assets/templates/简历模版-英文版.docx" download="简历模版-英文版.docx" aria-label="下载简历模版-英文版（Word）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                简历模版-英文版
+              </a>
+            </div>
+          </dd>
+          <dt>展现给面试官的潜质</dt>
+          <dd>
+            <ul class="chips">
               <li>大方</li><li>有探索欲</li><li>表达清晰</li><li>低 ego</li><li>谦逊</li>
             </ul>
           </dd>
