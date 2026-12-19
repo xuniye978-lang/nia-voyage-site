@@ -406,85 +406,89 @@ html:has(#flow-player[open]){overflow:hidden}
  #campus-reel .stops button{font-size:11.5px}
 }
 
-#album-preview{container-type:inline-size;margin-inline:auto;max-width:780px}
-#album-preview .journey{--ink:light-dark(#193e40,#e1ebe8);--page:light-dark(#f5f6f1,#1d2b2c);--pic:light-dark(#fffdf6,#373e3b);--rust:light-dark(#a64226,#f7af94);--secondaryInk:light-dark(#496766,#bfd2ce);--rule:light-dark(#ccd6cf,#486260);--serif:"Songti SC",STSong,Georgia,serif;background:var(--page);padding:clamp(15px,3.6cqw,28px);padding-bottom:11px;color:var(--ink);font:14px/1.6 "PingFang SC",sans-serif;isolation:isolate}
-#album-preview .journey *{box-sizing:border-box}
-#album-preview .journey header,#album-preview .journey footer,#album-preview .place>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px}
-#album-preview .journey header{margin-bottom:18px}
-#album-preview .journey h2,#album-preview .journey h3,#album-preview .journey p{color:inherit;margin:0}
-#album-preview .journey h2{font:600 clamp(23px,4.15cqw,31px)/1.3 var(--serif);letter-spacing:.08em}
-#album-preview .triptitle,#album-preview .journey small{color:var(--secondaryInk);font-size:12px}
-#album-preview .layout{display:grid;align-items:center;grid-template-columns:1.55fr 1fr;gap:clamp(16px,3.6cqw,31px)}
-#album-preview .geom{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(90deg,#74989c23 1px,transparent 1px),linear-gradient(#74989c23 1px,transparent 1px),light-dark(#dce9ea,#263f48);background-size:31px 31px}
-#album-preview .map{width:100%;display:block;aspect-ratio:700/640}
-#album-preview .land{fill:light-dark(#f8f5ea,#485c5c);stroke:light-dark(#b3bcaf,#7a928d);stroke-width:1.1}
-#album-preview .land path{transition:fill .35s}
-#album-preview .land .stop{fill:light-dark(#dfe6cc,#456e60);cursor:pointer}
-#album-preview .land .selected{fill:light-dark(#ebc9a6,#875d45)}
-#album-preview .markers{color:var(--rust);cursor:pointer}
-#album-preview .markers polyline{fill:none;stroke:currentColor;stroke-linejoin:round;opacity:.65;vector-effect:non-scaling-stroke}
-#album-preview .markers circle{fill:currentColor;stroke:var(--page);stroke-width:1.4}
-#album-preview .markers .selected polyline{opacity:1;stroke-width:1.65}
-#album-preview .markers .selected circle{filter:drop-shadow(0 0 5px var(--rust))}
-#album-preview .journey button{font:inherit;background:none;border:none;padding:0;color:inherit;touch-action:manipulation}
-#album-preview .journey .pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-content:center;min-width:44px;min-height:44px}
-#album-preview .pin span{white-space:nowrap;background:var(--page);padding:4px 8px;border-radius:4px;font-weight:500;font-size:clamp(12px,1.6cqw,14px);line-height:1.35;box-shadow:0 1px 5px #16272022}
-#album-preview .pin:hover span{outline:1px solid var(--rust)}
-#album-preview .pin[aria-pressed=true] span{background:var(--ink);color:var(--page);font-weight:600}
-#album-preview .place{padding-top:11px}
-#album-preview .place>div{justify-content:flex-start}
-#album-preview .place h3{font:600 clamp(20px,3.45cqw,26px)/1.4 var(--serif)}
-#album-preview .place em{color:var(--rust);font:italic 19px/1.3 Georgia,serif}
-#album-preview .place p{font-size:14px;line-height:1.7;margin-top:3px;color:var(--secondaryInk);font-variant-numeric:tabular-nums}
-#album-preview .album{display:flex;align-items:center;flex-direction:column;min-width:0;position:relative;isolation:isolate;overflow:visible}
-#album-preview .journey .pile{position:relative;display:block;width:90%;max-width:262px;aspect-ratio:1/1.155;margin:12px auto 11px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;color:var(--ink);isolation:isolate}
-#album-preview .pile:active{cursor:grabbing}
-#album-preview .journey .pile:disabled{cursor:default;opacity:1;touch-action:auto}
-#album-preview .pack,#album-preview .sheet{position:absolute;inset:0;display:block;pointer-events:none}
-#album-preview .sheet{--border:clamp(7px,1.32cqw,11px);background-color:var(--pic);padding:var(--border);box-shadow:0 5px 15px #182e2819,0 1px 3px #21190921;display:grid;grid-template-rows:auto 1fr;align-items:center;transform-origin:50% 80%;border-radius:1px;backface-visibility:hidden}
-#album-preview .print{display:block;width:100%;aspect-ratio:1;position:relative;align-self:start;overflow:hidden;background:light-dark(#e8e4d9,#2e302e)}
-#album-preview .postcard .print{
-  background:linear-gradient(145deg,transparent 25%,color-mix(in srgb,var(--rust) 9%,transparent)),
-    repeating-linear-gradient(45deg,#9a734608 0 1px,transparent 1px 4px),light-dark(#f7eee0,#352f2a);
-  color:var(--rust);font-family:Georgia,var(--serif);
-}
-#album-preview .postcard .print svg{display:block;width:100%;height:100%}
-#album-preview .postcard .post-name{font-family:var(--serif)}
-#album-preview .postcard .mark{font:italic clamp(12px,1.7cqw,16px)/1.25 Georgia,var(--serif);letter-spacing:.04em}
-#album-preview .print img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
-#album-preview .mark{display:flex;align-items:center;justify-content:center;padding-top:6px;font:clamp(14px,2.2cqw,18px)/1.25 "Kaiti SC",STKaiti,var(--serif)}
-#album-preview .bar{display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;white-space:nowrap;width:100%;height:44px}
-#album-preview .journey .bar button{display:flex;align-items:center;justify-content:center;min-width:42px;min-height:44px;gap:5px;border-radius:8px}
-#album-preview .bar svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.65;stroke-linejoin:round}
-#album-preview .journey .start{color:var(--rust);font-size:13px;padding:0 6px;position:relative}
-#album-preview .start svg{fill:currentColor;stroke:none}
-#album-preview .start[aria-pressed=false] .pauseicon,#album-preview .start[aria-pressed=true] .playicon{display:none}
-#album-preview .quantity{font:13px/1.4 ui-monospace,monospace;letter-spacing:.01em;min-width:54px;text-align:center}
-#album-preview .journey footer{align-items:center;border-top:1px solid var(--rule);margin-top:11px;color:var(--secondaryInk);font-size:12px}
-#album-preview .journey footer>div{display:flex;gap:16px;flex-wrap:wrap}
-#album-preview .journey footer button,#album-preview .picker{min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:13px}
-#album-preview .picker{position:relative;display:inline-flex;align-items:center;overflow:hidden}
-#album-preview .picker:focus-within{outline:2px solid var(--rust);outline-offset:1px}
-#album-preview .picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-#album-preview .journey{overflow:clip}
-#album-preview .report:not(:empty){color:var(--rust);font-size:13px;padding:5px 0}
-#album-preview .journey [hidden]{display:none!important}
-@media(hover:hover){
- #album-preview .bar button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-}
-@container (max-width:570px){
- #album-preview .layout{grid-template-columns:1fr;gap:7px}
- #album-preview .place p{min-height:0;font-size:13px}
- #album-preview .journey .pile{width:68%;max-width:232px}
- #album-preview .journey .sheet{--border:9px}
- #album-preview .mark{font-size:16px}
- #album-preview .journey footer{margin-top:6px;gap:0 12px}
- #album-preview .journey .bar button{min-width:46px}
- #album-preview .journey header{margin-bottom:12px}
- #album-preview .journey small{padding-bottom:5px}
-}
-@media(prefers-reduced-motion:reduce){#album-preview .land path{transition:none}}
+    #album-preview{container-type:inline-size;margin-inline:auto}
+    #album-preview .journey{
+      --ink:light-dark(#193e40,#e1ebe8);--sub:light-dark(#5a7473,#b3c8c4);--page:light-dark(#f5f6f1,#1d2b2c);
+      --pic:light-dark(#fffdf6,#373e3b);--rule:light-dark(#d8ded6,#3f5655);
+      --sea:light-dark(#e2ebea,#1f3438);--land:light-dark(#fbfaf5,#2c3e3f);--border:light-dark(#d3d9cd,#4a6061);
+      --visited:light-dark(#d7e2c6,#3f6656);--warm:light-dark(#f4bf86,#e6a467);--glow:light-dark(#ec9a4c,#ffc27f);
+      --serif:"Songti SC",STSong,"Noto Serif CJK SC",Georgia,serif;
+      background:var(--page);color:var(--ink);padding:clamp(18px,3.6cqw,32px) 6% clamp(18px,3cqw,28px);
+      font:14px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft Yahei",sans-serif;isolation:isolate;overflow:clip;
+    }
+    [data-theme="cream"] #album-preview .journey{
+      --page:#faf4eb;--ink:#50312a;--sub:#7d5a4f;--rule:#e4d4c7;
+      --sea:#f0e6da;--land:#fffaf2;--border:#e3d1c2;--visited:#ead6c0;--warm:#f1a98c;--glow:#c2474c;
+    }
+    #album-preview .journey *{box-sizing:border-box}
+    #album-preview .journey :where(h2,h3,p){margin:0;color:inherit}
+    #album-preview .journey button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+    #album-preview .journey button:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
 
+    #album-preview .tm-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:clamp(14px,2.4cqw,22px)}
+    #album-preview .tm-head h2{font:600 clamp(23px,4.15cqw,31px)/1.3 var(--serif);letter-spacing:.08em}
+    #album-preview .tm-count{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+
+    #album-preview .tm-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+    @container (min-width:640px){
+      #album-preview .tm-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,4cqw,40px);align-items:center}
+    }
+
+    /* 地图：纯色海面，没有网格线、引线和文字 */
+    #album-preview .tm-chart{position:relative;border-radius:14px;overflow:hidden;background:var(--sea)}
+    #album-preview .tm-map{display:block;width:100%;height:auto;aspect-ratio:480/560}
+    #album-preview .tm-land path{fill:var(--land);stroke:var(--border);stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;transition:fill .3s}
+    #album-preview .tm-land path.tm-visited{fill:var(--visited);pointer-events:auto;cursor:pointer}
+    #album-preview .tm-land path.tm-visited:hover{fill:color-mix(in srgb,var(--warm) 55%,var(--visited))}
+    #album-preview .tm-light path{pointer-events:none;stroke:var(--glow);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+    #album-preview .tm-light .tm-sel{fill:var(--warm);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glow) 75%,transparent)) drop-shadow(0 2px 2px #0002)}
+    #album-preview .tm-light .tm-hot{fill:color-mix(in srgb,var(--warm) 65%,var(--visited));stroke-width:1}
+    #album-preview .tm-dot{cursor:pointer}
+    #album-preview .tm-dot .tm-core{fill:var(--visited);stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .25s}
+    #album-preview .tm-dot .tm-ring{fill:none;stroke:var(--glow);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+    #album-preview .tm-dot .tm-hit{fill:transparent}
+    #album-preview .tm-dot:hover .tm-core,#album-preview .tm-dot.is-hot .tm-core{fill:color-mix(in srgb,var(--warm) 60%,var(--visited))}
+    #album-preview .tm-dot.is-on .tm-core{fill:var(--warm);stroke:var(--glow);filter:drop-shadow(0 0 4px var(--glow))}
+
+    /* 地图下方：一行目的地索引（触屏和键盘用），不放在地图上 */
+    #album-preview .tm-index{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;margin-top:10px}
+    #album-preview .tm-index button{min-height:34px;padding:0 9px;border-radius:99px;font-size:13px;color:var(--sub);transition:color .2s,background .2s}
+    #album-preview .tm-index button:hover,#album-preview .tm-index button.is-hot{color:var(--ink);background:color-mix(in srgb,var(--warm) 22%,transparent)}
+    #album-preview .tm-index button[aria-pressed="true"]{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--warm) 38%,transparent)}
+    #album-preview .tm-hint{display:flex;align-items:center;gap:6px;margin:6px 0 0 9px;font-size:12px;color:var(--sub)}
+    #album-preview .tm-hint i{width:10px;height:10px;border-radius:3px;background:var(--visited);border:1px solid var(--border)}
+    #album-preview .tm-hint .touch{display:none}
+    @media (hover:none){#album-preview .tm-hint .mouse{display:none}#album-preview .tm-hint .touch{display:inline}}
+
+    /* 右侧：地名 + 相册 */
+    #album-preview .tm-side{display:flex;flex-direction:column;align-items:center;min-width:0}
+    #album-preview .tm-place{align-self:stretch;text-align:center}
+    #album-preview .tm-place h3{display:flex;align-items:baseline;justify-content:center;gap:10px;font:600 clamp(22px,3.6cqw,28px)/1.35 var(--serif);letter-spacing:.06em}
+    #album-preview .tm-place em{font:italic 400 clamp(15px,2.2cqw,18px)/1 Georgia,serif;letter-spacing:0;color:var(--glow)}
+    #album-preview .tm-place p{margin-top:2px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+    #album-preview .tm-pile{position:relative;display:block;width:88%;max-width:300px;aspect-ratio:1/1.16;margin:18px auto 8px;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+    #album-preview .tm-pack,#album-preview .tm-sheet{position:absolute;inset:0;display:block;pointer-events:none}
+    #album-preview .tm-sheet{--b:clamp(8px,1.4cqw,12px);padding:var(--b);background:var(--pic);border-radius:2px;
+      box-shadow:0 6px 16px #182e281c,0 1px 3px #21190922;display:grid;grid-template-rows:auto 1fr;transform-origin:50% 80%;backface-visibility:hidden}
+    #album-preview .tm-print{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;background:light-dark(#e9e5da,#2e302e)}
+    #album-preview .tm-print img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    #album-preview .tm-mark{display:flex;align-items:center;justify-content:center;font:clamp(14px,2.2cqw,18px)/1.2 "Kaiti SC",STKaiti,var(--serif);color:var(--ink)}
+    #album-preview .tm-bar{display:flex;align-items:center;justify-content:center;gap:2px;height:44px}
+    #album-preview .tm-bar button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:42px;min-height:44px;border-radius:8px}
+    #album-preview .tm-bar button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+    #album-preview .tm-bar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    #album-preview .tm-num{min-width:58px;text-align:center;font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+    #album-preview .tm-play{color:var(--glow);font-size:13px;padding:0 8px}
+    #album-preview .tm-play svg{width:12px;height:12px;fill:currentColor;stroke:none}
+    #album-preview .tm-play[aria-pressed="false"] .pause,#album-preview .tm-play[aria-pressed="true"] .play{display:none}
+
+    @media (prefers-reduced-motion:no-preference){
+      #album-preview .tm-light .tm-sel{animation:tm-pop .38s cubic-bezier(.2,.8,.3,1.2)}
+      #album-preview .tm-dot.is-on .tm-ring{animation:tm-pulse 1.8s ease-out infinite}
+      #album-preview .tm-dot:not(.is-on) .tm-ring{animation:tm-pulse 2.6s ease-out infinite;animation-delay:var(--d,0s)}
+    }
+    @keyframes tm-pop{0%{transform:scale(1);filter:none}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+    @keyframes tm-pulse{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
 
 /* Full-size site */
 #nia-fog .inside,#nia-fog .entry .nx-frame{border-radius:0}
@@ -522,9 +526,6 @@ html:has(#flow-player[open]){overflow:hidden}
 #nia-fog .together .visit::before{content:"";position:absolute;inset:0;border-radius:8px}
 /* Keep the original scroll's scale while extending the paper to the page edges. */
 #nia-fog .route[data-page="3"]{background:var(--campus-bg)}
-#album-preview{max-width:none}
-#album-preview .journey{padding-inline:6%}
-#album-preview .journey .pile{max-width:304px}
 @media(max-width:730px){
   #nia-fog .entry .nx-frame{--g:5%;--nav:13px}
   #nia-fog .entry .ink{right:9%}
@@ -611,7 +612,6 @@ html:has(#flow-player[open]){overflow:hidden}
 [data-theme="cream"] #nia-fog .paper :is(h2,h3){font-family:var(--serif);font-weight:650}
 [data-theme="cream"] #nia-fog .entry .primary{border-radius:6px}
 [data-theme="cream"] #campus-reel .cres{--pen:#452725;--sky:#9b3035;--line:#c9aaa0}
-[data-theme="cream"] #album-preview .journey{--page:#faf4eb;--ink:#50312a;--secondaryInk:#724c41;--rust:#ac3940;--rule:#dbc7ba}
 [data-theme="night"] #nia-fog .entry .primary{border-radius:12px}
 [data-theme="night"] #nia-fog .entry .seacopy h1{font-weight:620}
 [data-theme="night"] #nia-fog .corp{

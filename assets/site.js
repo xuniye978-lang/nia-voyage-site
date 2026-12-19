@@ -241,284 +241,174 @@
 })()
 
 ;
-(()=>{
- const root=document.getElementById("album-preview")
- const $=s=>root.querySelector(s)
- // files accepts a relative image path or {src,caption}. Local previews stay separate.
- const data=[
-   {id:"450000",name:"广西",latin:"Guangxi",date:"2023.10",point:[325.2, 307.7],elbow:[298, 390],label:[245, 434],files:[
-     "assets/travel/gx/36.jpg",
-     "assets/travel/gx/06.jpg",
-     "assets/travel/gx/10.jpg",
-     "assets/travel/gx/20.jpg",
-     "assets/travel/gx/34.jpg"
-   ]},
-   {id:"810000",name:"香港",latin:"Hong Kong",date:"2024.03–2026.11（多次）",point:[385.2, 325.5],elbow:[419, 336],label:[565, 336],files:[
-     "assets/travel/hk/03.jpg",
-     "assets/travel/hk/10.jpg",
-     "assets/travel/hk/13.jpg",
-     "assets/travel/hk/14.jpg",
-     "assets/travel/hk/15.jpg",
-     "assets/travel/hk/16.jpg",
-     "assets/travel/hk/33.jpg",
-     "assets/travel/hk/36.jpg",
-     "assets/travel/hk/37.jpg",
-     "assets/travel/hk/43.jpg",
-     "assets/travel/hk/46.jpg",
-     "assets/travel/hk/47.jpg"
-   ]},
-   {id:"430000",name:"湖南",latin:"Hunan",date:"2024.04",point:[358.0, 260.3],elbow:[413, 202],label:[510, 202],files:[
-     "assets/travel/hn/04.jpg",
-     "assets/travel/hn/02.jpg",
-     "assets/travel/hn/05.jpg",
-     "assets/travel/hn/06.jpg"
-   ]},
-   {id:"820000",name:"澳门",latin:"Macao",date:"2024.04",point:[378.9, 328.2],elbow:[391, 410],label:[475, 470],files:[
-     "assets/travel/mo/16.jpg",
-     "assets/travel/mo/08.jpg",
-     "assets/travel/mo/09.jpg",
-     "assets/travel/mo/13.jpg"
-   ]},
-   {id:"SGP",name:"新加坡",latin:"Singapore",date:"2024.08",point:[269.3, 568.4],elbow:[242, 568],label:[129, 568],files:[
-     "assets/travel/sg/10.jpg",
-     "assets/travel/sg/02.jpg",
-     "assets/travel/sg/04.jpg",
-     "assets/travel/sg/06.jpg",
-     "assets/travel/sg/09.jpg",
-     "assets/travel/sg/11.jpg",
-     "assets/travel/sg/13.jpg"
-   ]},
-   {id:"610000",name:"西安",latin:"Xi’an",date:"2026.02",point:[326.9, 173.3],elbow:[250, 95],label:[199, 95],files:[
-     "assets/travel/xa/19.jpg",
-     "assets/travel/xa/14.jpg",
-     "assets/travel/xa/17.jpg",
-     "assets/travel/xa/33.jpg"
-   ]},
-   {id:"110000",name:"北京",latin:"Beijing",date:"2026.03",point:[410.8, 93.7],elbow:[441, 68],label:[516, 68],files:[
-     "assets/travel/bj/10.jpg",
-     "assets/travel/bj/03.jpg",
-     "assets/travel/bj/05.jpg",
-     "assets/travel/bj/08.jpg",
-     "assets/travel/bj/13.jpg"
-   ]},
-   {id:"530000",name:"云南",latin:"Yunnan",date:"2026.08–09",point:[243.0, 293.2],elbow:[169, 366],label:[102, 366],files:[
-     "assets/travel/yn/51.jpg",
-     "assets/travel/yn/52.jpg",
-     "assets/travel/yn/53.jpg",
-     "assets/travel/yn/54.jpg",
-     "assets/travel/yn/55.jpg",
-     "assets/travel/yn/56.jpg",
-     "assets/travel/yn/57.jpg"
-   ]},
-   {id:"520000",name:"贵州",latin:"Guizhou",date:"2026.09",point:[303.7, 270.5],elbow:[262, 230],label:[156, 230],files:[
-     "assets/travel/gz/04.jpg",
-     "assets/travel/gz/14.jpg",
-     "assets/travel/gz/38.jpg"
-   ]}
- ]
- const code=n=>String(n).padStart(2,"0")
- const pack=$(".pack"),pile=$(".pile"),start=$(".start"),picker=$("input")
- const reduce=matchMedia("(prefers-reduced-motion: reduce)")
- const photos=data.map(()=>null),indices=data.map(()=>0),generation=data.map(()=>0)
- let city=0,playing=false,timer=0,gesture=null,blockClick=false,version=0
- const pictures=i=>photos[i]||data[i].files
- const count=()=>pictures(city).length
- const modulo=i=>(i%count()+count())%count()
- const index=()=>indices[city]
- const goTime=()=>reduce.matches?0:460
- const motion=(node,k,duration,easing="cubic-bezier(.2,.7,.22,1)")=>{
-   if(!node||reduce.matches)return
-   return node.animate(k,{duration,easing})
- }
- // Keep the dots geographically anchored and move the touch targets away from crowded coastlines.
- const map=$(".map"),bounds=map.viewBox.baseVal
- function addSVG(parent,tag,attrs){
-   const el=document.createElementNS(map.namespaceURI,tag)
-   Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value))
-   parent.append(el)
-   return el
- }
- const pins=data.map((trip,i)=>{
-   const {name,id,point,elbow,label}=trip
-   const region=$('.land [data-region="'+id+'"]')
-   const marker=addSVG($(".markers"),"g",{})
-   addSVG(marker,"polyline",{points:[point,elbow,label].join(" ")})
-   const radius=(id==="810000"||id==="820000")?2.5:5
-   addSVG(marker,"circle",{cx:point[0],cy:point[1],r:radius})
-   const button=document.createElement("button"),title=document.createElement("span")
-   button.className="pin cursor-interaction"
-   button.type="button";title.textContent=name;button.append(title)
-   button.style.left=100*label[0]/bounds.width+"%"
-   button.style.top=100*label[1]/bounds.height+"%"
-   $(".geom").append(button)
-   region.classList.add("stop")
-   const select=()=>{if(i!==city){stop();city=i;redraw(true)}}
-   button.onclick=region.onclick=marker.onclick=select
-   return {button,region,marker}
- })
- function loc(depth){
-   return ["translate3d(0,0,0) rotate(-1.6deg) scale(1)","translate3d(3%,-2%,0) rotate(5deg) scale(.974)","translate3d(-3.7%,-2.8%,0) rotate(-6.5deg) scale(.946)"][depth]
- }
- function caption(i){
-   return pictures(city)[i]?.caption||data[city].name+" · "+code(i+1)
- }
- function postcard(){
-   const trip=data[city],card=$("#trip-postmark").content.firstElementChild.cloneNode(true)
-   card.querySelector(".post-name").textContent=trip.name
-   card.querySelector(".post-latin").textContent=trip.latin.toUpperCase()
-   card.querySelector(".mark").textContent=trip.date
-   card.style.transform=loc(0)
-   return card
- }
- function sheet(n,depth){
-   const el=document.createElement("span"),img=document.createElement("span"),tag=document.createElement("span")
-   el.className="sheet";img.className="print";tag.className="mark"
-   el.setAttribute("aria-hidden","true");el.dataset.pos=String(n)
-   el.style.zIndex=String(4-depth);el.style.transform=loc(depth)
-   const file=pictures(city)[n],photo=document.createElement("img")
-   photo.alt="";photo.src=typeof file==="string"?file:file.src
-   photo.draggable=false;img.append(photo)
-   tag.textContent=caption(n);el.append(img,tag);return el
- }
- function resetDeck(){
-   version++
-   gesture=null
-   pack.getAnimations().forEach(a=>a.cancel())
-   pack.replaceChildren()
-   if(!count()){pack.append(postcard());return}
-   for(let k=0;k<Math.min(3,count());k++)pack.append(sheet(modulo(index()+k),k))
- }
- function metadata(){
-   const n=count()
-   $(".quantity").textContent=n?code(index()+1)+" / "+code(n):""
-   const description=n?caption(index())+"，第 "+(index()+1)+" 张，共 "+n+" 张":data[city].name+"旅行明信片"
-   pile.setAttribute("aria-label",description+(n>1?"，点击查看下一张":""))
-   $(".bar").hidden=n<=1
-   pile.disabled=n<=1
-   $(".clear").hidden=!photos[city]
-   $(".local").textContent=photos[city]?"重新选择照片":"试放自己的照片"
-   const sum=data.reduce((total,_,i)=>total+pictures(i).length,0)
-   $(".triptitle").textContent="亚洲 · "+data.length+" 个目的地"+(sum?" · "+sum+" 张照片":"")
- }
- function redraw(change){
-   resetDeck();metadata()
-   $(".report").textContent=""
-   const p=data[city]
-   pins.forEach(({button,region,marker},i)=>{
-     button.setAttribute("aria-pressed",String(i===city))
-     region.classList.toggle("selected",i===city)
-     marker.classList.toggle("selected",i===city)
-   })
-   $(".place h3").textContent=p.name;$(".place em").textContent=p.latin
-   $(".place p").textContent=p.date+(photos[city]?" · 本地预览 "+photos[city].length+" 张":"")
-   if(change){
-     motion(pack,[{opacity:.12,transform:"translateY(12px) scale(.955)"},{opacity:1,transform:"none"}],320)
-     motion($(".place"),[{opacity:.35},{opacity:1}],260)
-     motion(pins[city].button,[{scale:"1"},{scale:"1.1"},{scale:"1"}],360)
-   }
- }
- function stop(){
-   playing=false;clearTimeout(timer);start.setAttribute("aria-pressed","false")
-   start.setAttribute("aria-label","播放相册");$(".start span").textContent="播放"
- }
- function later(){
-   clearTimeout(timer)
-   if(playing)timer=setTimeout(()=>{if(document.hidden){stop();return}turn(1,true);later()},3000)
- }
- function turn(dir,auto=false,offset=0){
-   if(!auto)stop()
-   if(count()<2)return
-   if(gesture&&!offset)gesture=null
-   const old=pack.firstElementChild,origin=old.style.transform,from=index()
-   const next=modulo(from+dir)
-   indices[city]=next;resetDeck();metadata()
-   const stamp=version,front=pack.firstElementChild
-   if(goTime()){
-     const dx=dir>0?-1:1
-     const reach=Math.max(48,Math.min(104,pile.clientWidth*.36))
-     old.getAnimations().forEach(a=>a.cancel())
-     old.style.zIndex="6";pack.append(old)
-     const out=motion(old,[
-       {transform:origin,opacity:1},
-       {transform:"translate("+dx*(Math.max(reach,Math.abs(offset))*.9)+"px,-5%) rotate("+(dx*10)+"deg) scale(.99)",opacity:.94,offset:.53},
-       {transform:"translate("+dx*(Math.max(reach,Math.abs(offset))+18)+"px,3%) rotate("+(dx*14)+"deg) scale(.91)",opacity:0}
-     ],385,"cubic-bezier(.22,.58,.35,1)")
-     if(out)out.onfinish=()=>{if(stamp===version)old.remove()}
-     motion(front,[{transform:dir>0?loc(1):loc(2)},{transform:"translateY(-1%) rotate(-2.2deg) scale(1.008)",offset:.75},{transform:loc(0)}],445)
-     const second=pack.children[1]
-     if(second!==old)motion(second,[{transform:loc(2),opacity:.64},{transform:loc(1),opacity:1}],430)
-   }
-   
- }
- $(".back").onclick=()=>turn(-1)
- $(".forward").onclick=()=>turn(1)
- start.onclick=()=>{
-   if(playing){stop();return}
-   if(count()<2)return
-   playing=true;start.setAttribute("aria-pressed","true");start.setAttribute("aria-label","暂停相册");$(".start span").textContent="暂停"
-   turn(1,true);later()
- }
- pile.onclick=e=>{if(blockClick&&e.detail!==0){blockClick=false;return}turn(1)}
- $(".album").onkeydown=e=>{
-  if(["ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();turn(e.key==="ArrowRight"?1:-1)}
- }
- pile.onpointerdown=e=>{
-   if(e.button!==0||!e.isPrimary||gesture||count()<=1)return
-   stop();blockClick=false
-   resetDeck()
-   gesture={id:e.pointerId,startX:e.clientX,startY:e.clientY,delta:0}
-   pile.setPointerCapture(e.pointerId)
- }
- pile.onpointermove=e=>{
-   if(!gesture||e.pointerId!==gesture.id)return
-   const dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY
-   if(!gesture.delta&&(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)))return
-   const d=Math.max(-.35,Math.min(.35,dx/pile.clientWidth))
-   gesture.delta=d*pile.clientWidth;blockClick=true
-   pack.firstElementChild.style.transform="translate("+d*100+"%,"+(-Math.abs(d)*10)+"%) rotate("+(-1.6+d*25)+"deg)"
- }
- function release(e,cancel=false){
-   if(!gesture||gesture.id!==e.pointerId)return
-   if(!cancel&&Math.abs(e.clientX-gesture.startX)>Math.abs(e.clientY-gesture.startY))pile.onpointermove(e)
-   const d=gesture.delta;gesture=null
-   if(!d)return
-   if(!cancel&&Math.abs(d)>Math.min(34,pile.clientWidth*.12)){turn(d<0?1:-1,false,d);return}
-   const el=pack.firstElementChild,initial=el.style.transform
-   el.style.transform=loc(0);motion(el,[{transform:initial},{transform:loc(0)}],215)
- }
- pile.onpointerup=e=>release(e)
- pile.onlostpointercapture=pile.onpointercancel=e=>release(e,true)
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()})
- function clearFiles(i){
-   if(photos[i])photos[i].forEach(url=>URL.revokeObjectURL(url))
-   photos[i]=null;indices[i]=0
- }
- let target=0
- $(".clear").onclick=()=>{stop();generation[city]++;clearFiles(city);redraw(true)}
- picker.onclick=()=>{stop();target=city;picker.value=""}
- picker.onchange=async()=>{
-   const files=Array.from(picker.files||[])
-   if(!files.length)return
-   const dest=target,session=++generation[dest],urls=[]
-   if(dest===city)$(".report").textContent="正在读取照片…"
-   for(const file of files){
-     if(session!==generation[dest])break
-     if(!/^image[/](jpeg|png|webp|avif|heic|heif)$/i.test(file.type))continue
-     const url=URL.createObjectURL(file),test=new Image()
-     try{test.src=url;await test.decode();urls.push(url)}
-     catch{URL.revokeObjectURL(url)}
-   }
-   if(session!==generation[dest]){urls.forEach(url=>URL.revokeObjectURL(url));return}
-   if(urls.length){
-     clearFiles(dest);photos[dest]=urls
-     if(dest===city){stop();redraw(true)}
-   }
-   if(dest===city)$(".report").textContent=files.length>urls.length?"部分照片无法显示，请尝试 JPEG、PNG 或 WebP 格式。":""
- }
- window.addEventListener("pagehide",e=>{stop();if(!e.persisted)photos.forEach((p,i)=>clearFiles(i))})
- redraw(false);stopAlbum=stop
+  (()=>{
+    const root=document.getElementById("album-preview")
+    if(!root)return
+    const $=s=>root.querySelector(s)
+    // 每个目的地：id 对应地图 path 的 data-region；dot 是给香港、澳门、新加坡这类小地方加的圆点 [x,y,半径]，hit 是放大的感应区圆心
+    const TRIPS=[
+      {id:"450000",name:"广西",latin:"Guangxi",date:"2023.10",files:["assets/travel/gx/36.jpg","assets/travel/gx/06.jpg","assets/travel/gx/10.jpg","assets/travel/gx/20.jpg","assets/travel/gx/34.jpg"]},
+      {id:"810000",name:"香港",latin:"Hong Kong",date:"2024.03–2026.11（多次）",dot:[385.2,325.5,3.4],hit:[391,321],files:["assets/travel/hk/03.jpg","assets/travel/hk/10.jpg","assets/travel/hk/13.jpg","assets/travel/hk/14.jpg","assets/travel/hk/15.jpg","assets/travel/hk/16.jpg","assets/travel/hk/33.jpg","assets/travel/hk/36.jpg","assets/travel/hk/37.jpg","assets/travel/hk/43.jpg","assets/travel/hk/46.jpg","assets/travel/hk/47.jpg"]},
+      {id:"430000",name:"湖南",latin:"Hunan",date:"2024.04",files:["assets/travel/hn/04.jpg","assets/travel/hn/02.jpg","assets/travel/hn/05.jpg","assets/travel/hn/06.jpg"]},
+      {id:"820000",name:"澳门",latin:"Macao",date:"2024.04",dot:[378.9,328.2,2.8],hit:[373,334],files:["assets/travel/mo/16.jpg","assets/travel/mo/08.jpg","assets/travel/mo/09.jpg","assets/travel/mo/13.jpg"]},
+      {id:"SGP",name:"新加坡",latin:"Singapore",date:"2024.08",dot:[269.3,568.4,3.8],hit:[269.3,568.4],files:["assets/travel/sg/10.jpg","assets/travel/sg/02.jpg","assets/travel/sg/04.jpg","assets/travel/sg/06.jpg","assets/travel/sg/09.jpg","assets/travel/sg/11.jpg","assets/travel/sg/13.jpg"]},
+      {id:"610000",name:"西安",latin:"Xi’an",date:"2026.02",files:["assets/travel/xa/19.jpg","assets/travel/xa/14.jpg","assets/travel/xa/17.jpg","assets/travel/xa/33.jpg"]},
+      {id:"110000",name:"北京",latin:"Beijing",date:"2026.03",files:["assets/travel/bj/10.jpg","assets/travel/bj/03.jpg","assets/travel/bj/05.jpg","assets/travel/bj/08.jpg","assets/travel/bj/13.jpg"]},
+      {id:"530000",name:"云南",latin:"Yunnan",date:"2026.08–09",files:["assets/travel/yn/51.jpg","assets/travel/yn/52.jpg","assets/travel/yn/53.jpg","assets/travel/yn/54.jpg","assets/travel/yn/55.jpg","assets/travel/yn/56.jpg","assets/travel/yn/57.jpg"]},
+      {id:"520000",name:"贵州",latin:"Guizhou",date:"2026.09",files:["assets/travel/gz/04.jpg","assets/travel/gz/14.jpg","assets/travel/gz/38.jpg"]}
+    ]
+    const HOVER_DELAY=120   // 鼠标停留多久才切换相册（毫秒），避免划过时乱跳
+    const AUTOPLAY=3000     // 自动播放间隔
+    const src=f=>(window.TM_PHOTO_SRC&&window.TM_PHOTO_SRC[f])||f
+    const code=n=>String(n).padStart(2,"0")
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)")
+    const svg=$(".tm-map"), NS=svg.namespaceURI, light=$(".tm-light"), spots=$(".tm-spots")
+    const pack=$(".tm-pack"), pile=$(".tm-pile"), play=$(".tm-play")
+    const pages=TRIPS.map(()=>0)
+    let cur=-1, hot=-1, hoverTimer=0, playing=false, playTimer=0, gesture=null, blockClick=false
+    const total=TRIPS.reduce((n,t)=>n+t.files.length,0)
+    $(".tm-count").textContent="亚洲 · "+TRIPS.length+" 个目的地 · "+total+" 张照片"
+    const make=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.append(e);return e}
 
-})()
+    // 1. 地图：去过的区域上色并可悬停；小地方额外画圆点
+    const regions=TRIPS.map((t,i)=>{
+      const p=svg.querySelector('.tm-land [data-region="'+t.id+'"]')
+      if(p){p.classList.add("tm-visited");p.dataset.i=i}
+      return p
+    })
+    const dots=TRIPS.map((t,i)=>{
+      if(!t.dot)return null
+      const [x,y,r]=t.dot, [hx,hy]=t.hit||t.dot
+      const g=make("g",{class:"tm-dot","data-i":i},spots)
+      g.style.setProperty("--d",(i*.37%1.6).toFixed(2)+"s")
+      make("circle",{class:"tm-ring",cx:x,cy:y,r},g)
+      make("circle",{class:"tm-core",cx:x,cy:y,r},g)
+      make("circle",{class:"tm-hit",cx:hx,cy:hy,r:11},g)
+      return g
+    })
+    // 2. 地图下方的目的地索引
+    const chips=TRIPS.map((t,i)=>{
+      const b=document.createElement("button")
+      b.type="button";b.textContent=t.name;b.dataset.i=i
+      $(".tm-index").append(b);return b
+    })
+
+    // 高亮层：把选中/悬停的区域复制一份放在最上层，发光、轻微弹起，不会被邻省遮住
+    function lightUp(){
+      light.replaceChildren()
+      if(hot>=0&&hot!==cur&&regions[hot]){const c=regions[hot].cloneNode();c.removeAttribute("class");c.classList.add("tm-hot");light.append(c)}
+      if(cur>=0&&regions[cur]){const c=regions[cur].cloneNode();c.removeAttribute("class");c.classList.add("tm-sel");light.append(c)}
+    }
+    function setHot(i){
+      hot=i
+      dots.forEach((d,k)=>d&&d.classList.toggle("is-hot",k===i))
+      chips.forEach((c,k)=>c.classList.toggle("is-hot",k===i))
+      lightUp()
+    }
+
+    // 3. 悬停 → 立即点亮；停留 HOVER_DELAY 毫秒 → 切换右侧相册。点击/轻触 → 立即切换。
+    function enter(i){
+      setHot(i)
+      clearTimeout(hoverTimer)
+      hoverTimer=setTimeout(()=>select(i),HOVER_DELAY)
+    }
+    function leave(i){
+      clearTimeout(hoverTimer)
+      if(hot===i)setHot(-1)
+    }
+    ;[...regions,...dots,...chips].forEach(el=>{
+      if(!el)return
+      const i=Number(el.dataset.i)
+      el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")enter(i)})
+      el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")leave(i)})
+      el.addEventListener("click",()=>{clearTimeout(hoverTimer);select(i)})
+    })
+    $(".tm-index").addEventListener("keydown",e=>{
+      const d={ArrowRight:1,ArrowLeft:-1}[e.key]
+      if(!d)return
+      e.preventDefault()
+      const i=(cur+d+TRIPS.length)%TRIPS.length
+      select(i);chips[i].focus()
+    })
+
+    // 4. 相册
+    const pos=["translate3d(0,0,0) rotate(-1.6deg)","translate3d(3%,-2%,0) rotate(5deg) scale(.975)","translate3d(-3.6%,-2.6%,0) rotate(-6deg) scale(.95)"]
+    const files=()=>TRIPS[cur].files
+    const wrap=n=>(n%files().length+files().length)%files().length
+    function sheet(n,depth){
+      const s=document.createElement("span"),p=document.createElement("span"),img=document.createElement("img"),m=document.createElement("span")
+      s.className="tm-sheet";p.className="tm-print";m.className="tm-mark"
+      img.alt="";img.draggable=false;img.decoding="async";img.src=src(files()[n])
+      s.style.transform=pos[depth];s.style.zIndex=String(5-depth)
+      m.textContent=TRIPS[cur].name+" · "+code(n+1)
+      p.append(img);s.append(p,m);return s
+    }
+    function deck(){
+      pack.getAnimations({subtree:true}).forEach(a=>a.cancel())
+      pack.replaceChildren()
+      for(let k=0;k<Math.min(3,files().length);k++)pack.append(sheet(wrap(pages[cur]+k),k))
+      // 预载下一张
+      const pre=new Image();pre.src=src(files()[wrap(pages[cur]+3)])
+    }
+    function meta(){
+      const t=TRIPS[cur],n=files().length
+      $(".tm-name").textContent=t.name
+      $(".tm-latin").textContent=t.latin
+      $(".tm-date").textContent=t.date+" · "+n+" 张"
+      $(".tm-num").textContent=code(pages[cur]+1)+" / "+code(n)
+      pile.setAttribute("aria-label",t.name+"，第 "+(pages[cur]+1)+" 张，共 "+n+" 张，点击看下一张")
+    }
+    const anim=(el,k,d,e="cubic-bezier(.2,.7,.22,1)")=>reduce.matches?null:el.animate(k,{duration:d,easing:e})
+    function select(i){
+      if(i===cur)return
+      stop()
+      cur=i
+      dots.forEach((d,k)=>d&&d.classList.toggle("is-on",k===i))
+      chips.forEach((c,k)=>c.setAttribute("aria-pressed",String(k===i)))
+      lightUp();deck();meta()
+      anim(pack,[{opacity:.15,transform:"translateY(14px) scale(.95)"},{opacity:1,transform:"none"}],340)
+      anim($(".tm-place"),[{opacity:.3,transform:"translateY(4px)"},{opacity:1,transform:"none"}],260)
+    }
+    function turn(dir,auto=false){
+      if(!auto)stop()
+      if(files().length<2)return
+      const old=pack.firstElementChild,from=old.style.transform
+      pages[cur]=wrap(pages[cur]+dir)
+      deck();meta()
+      if(reduce.matches)return
+      const dx=dir>0?-1:1,reach=Math.max(48,Math.min(110,pile.clientWidth*.38))
+      old.style.zIndex="9";pack.append(old)
+      const out=anim(old,[{transform:from,opacity:1},{transform:"translate("+dx*reach*.9+"px,-5%) rotate("+dx*10+"deg)",opacity:.95,offset:.5},{transform:"translate("+dx*(reach+20)+"px,3%) rotate("+dx*14+"deg) scale(.92)",opacity:0}],380,"cubic-bezier(.22,.58,.35,1)")
+      if(out)out.onfinish=()=>old.remove(); else old.remove()
+      anim(pack.firstElementChild,[{transform:pos[dir>0?1:2]},{transform:pos[0]}],420)
+    }
+    function stop(){
+      playing=false;clearTimeout(playTimer)
+      play.setAttribute("aria-pressed","false");play.querySelector("span").textContent="播放"
+    }
+    function tick(){playTimer=setTimeout(()=>{if(document.hidden){stop();return}turn(1,true);tick()},AUTOPLAY)}
+    play.addEventListener("click",()=>{
+      if(playing){stop();return}
+      playing=true;play.setAttribute("aria-pressed","true");play.querySelector("span").textContent="暂停"
+      turn(1,true);tick()
+    })
+    $(".tm-prev").addEventListener("click",()=>turn(-1))
+    $(".tm-next").addEventListener("click",()=>turn(1))
+    pile.addEventListener("click",e=>{if(blockClick&&e.detail!==0){blockClick=false;return}turn(1)})
+    pile.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();turn(e.key==="ArrowRight"?1:-1)}})
+    // 手机：在照片上左右滑动翻页
+    pile.addEventListener("pointerdown",e=>{if(e.isPrimary&&e.button===0){gesture={x:e.clientX,y:e.clientY};blockClick=false}})
+    pile.addEventListener("pointerup",e=>{
+      if(!gesture)return
+      const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null
+      if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)){blockClick=true;turn(dx<0?1:-1)}
+    })
+    pile.addEventListener("pointercancel",()=>{gesture=null})
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()})
+
+    stopAlbum=stop
+    select(0)
+  })()
 
 
 })()
