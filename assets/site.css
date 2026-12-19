@@ -718,8 +718,6 @@ html:has(#flow-player[open]){overflow:hidden}
     #nia-fog #moat .moat-rows dd p{font-size:inherit;line-height:inherit;color:inherit}
     #nia-fog #moat .moat-rows dd p+p{margin-top:4px}
     #nia-fog #moat .moat-rows dd b{font-weight:600;color:var(--m-ink);margin-right:6px}
-    #nia-fog #moat .moat-relation{margin-top:22px;padding:14px 18px;border-left:3px solid var(--m-accent);border-radius:0;background:var(--m-sea);font-size:15px;line-height:1.8;color:var(--m-body)}
-    #nia-fog #moat .moat-relation b{font-weight:650;color:var(--m-ink);margin-right:8px}
 
     @container (max-width:480px){
       #nia-fog #moat .moat-tab{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;font-size:13px;padding:7px 10px;min-height:58px}
