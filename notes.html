@@ -136,11 +136,30 @@
     .cta{margin:clamp(36px,5vw,56px) 0 0;padding:clamp(22px,3vw,30px);border-radius:16px;background:var(--sea);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
     .cta h3{font-size:18px;font-weight:600;color:var(--title)}
     .cta p{color:var(--body);font-size:15px;margin-top:2px}
-    .cta-links{display:flex;flex-wrap:wrap;gap:10px}
+    .cta-links{display:flex;flex-wrap:wrap;gap:10px;position:relative;max-width:100%}
     .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;font-size:15px;font-weight:550;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent)}
     .btn.fill{background:var(--accent);color:var(--on)}
     .btn:hover{transform:translateY(-1px)}
     .btn svg{width:18px;height:18px}
+    .mail summary{cursor:pointer;list-style:none}
+    .mail summary::-webkit-details-marker{display:none}
+    .mail summary:focus-visible,.mail-copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .mail[open] summary{background:var(--bg)}
+    .mail-copy{
+      position:absolute;bottom:calc(100% + 10px);right:0;z-index:1;
+      display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;
+      padding:5px 6px 5px 13px;background:var(--bg);border:1px solid var(--line);
+      border-radius:12px;box-shadow:0 5px 20px #122e481a;color:var(--ink);
+      font:400 14px/1.5 var(--font);cursor:pointer
+    }
+    .mail-address{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+    .mail-status{flex:none;min-width:56px;padding:8px 6px;border-radius:8px;background:var(--sea);color:var(--accent);font:550 13px/1.5 var(--font)}
+    .mail-copy:hover .mail-status,.mail-copy:focus-visible .mail-status{color:var(--on);background:var(--accent)}
+    @media(max-width:400px){
+      .cta-links{width:100%}
+      .cta-links .btn{padding-inline:12px}
+      .mail-copy{left:0;right:auto}
+    }
     .template-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .template-downloads .btn{gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--sea);font-size:14px;line-height:1.4}
     .template-downloads .btn:hover{border-color:var(--accent)}
@@ -415,10 +434,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.6 3C4.9 3 1 6.1 1 10c0 2.2 1.2 4.1 3.1 5.4l-.8 2.7 3-1.6c.9.3 1.8.5 2.8.5a6 6 0 0 1-.3-1.8c0-3.8 3.7-6.8 8.2-6.8l1.1.1C17.3 5.3 13.8 3 9.6 3Z"/><path d="M23.4 15.2c0-3.2-3-5.6-6.7-5.6S10 12 10 15.2s3 5.6 6.7 5.6c.9 0 1.7-.1 2.5-.4l2.5 1.3-.7-2.2c1.5-1 2.4-2.6 2.4-4.3Z"/></svg>
           微信二维码
         </a>
-        <a class="btn" href="mailto:xuniyeapp@163.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
-          发邮件
-        </a>
+        <details class="mail">
+          <summary class="btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+            邮件
+          </summary>
+          <button class="mail-copy" type="button">
+            <span class="mail-address">xuniyeapp@163.com</span>
+            <span class="mail-status" role="status">复制</span>
+          </button>
+        </details>
       </div>
     </section>
   </main>
@@ -446,6 +471,44 @@
       try{localStorage.setItem("nia.theme",b.dataset.palette)}catch{}
     }))
     window.addEventListener("storage",e=>{if(e.key==="nia.theme")setTheme(e.newValue)})
+
+    const mail=document.querySelector(".mail")
+    const address=mail.querySelector(".mail-address")
+    const status=mail.querySelector(".mail-status")
+    let copyTimer
+    mail.addEventListener("toggle",()=>{
+      clearTimeout(copyTimer)
+      status.textContent="复制"
+      if(mail.open)mail.querySelector(".mail-copy").scrollIntoView({block:"nearest"})
+    })
+    function dismissMail(event){
+      if(mail.open&&!mail.contains(event.target))mail.open=false
+    }
+    document.addEventListener("click",dismissMail)
+    document.addEventListener("focusin",dismissMail)
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&mail.open){
+        mail.open=false
+        mail.querySelector("summary").focus({preventScroll:true})
+      }
+    })
+    mail.querySelector(".mail-copy").addEventListener("click",async()=>{
+      let copied=false
+      try{
+        await navigator.clipboard.writeText(address.textContent)
+        copied=true
+      }catch{
+        if(!mail.open)return
+        const selection=window.getSelection()
+        selection.selectAllChildren(address)
+        try{copied=document.execCommand("copy")}catch{}
+        if(copied)selection.removeAllRanges()
+      }
+      if(!mail.open)return
+      status.textContent=copied?"已复制":"手动复制"
+      clearTimeout(copyTimer)
+      copyTimer=setTimeout(()=>{status.textContent="复制"},1800)
+    })
 
     // Voyage chart
     const logs=[...document.querySelectorAll(".log")]
